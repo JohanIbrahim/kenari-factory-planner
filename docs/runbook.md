@@ -1,6 +1,6 @@
 # Setup and demo runbook
 
-Run these commands from the project directory in PowerShell. For Windows Command Prompt, use the [Command Prompt equivalents](#windows-command-prompt). The simulator and planner run as separate processes. Python 3.11 or newer is required. The runtime dependency list is in [requirements.txt](../requirements.txt). The existing Docker and Compose files run the simulator, and the planner service still runs separately.
+Run these commands from the project directory in PowerShell. For Windows Command Prompt, use the [Command Prompt equivalents](#windows-command-prompt). To run the planner as the Nuxt web service with the Python planning engine, use [Nuxt service from Command Prompt](#nuxt-service-from-command-prompt). The simulator and planner run as separate processes. Python 3.11 or newer is required. The runtime dependency list is in [requirements.txt](../requirements.txt). The existing Docker and Compose files run the simulator, and the planner service still runs separately.
 
 ## Clean setup
 
@@ -247,6 +247,94 @@ curl -s http://127.0.0.1:8090/report > evaluation\live-report.json
 ```
 
 The report contains `cost`, `kpi`, `scenario` and the total. Use a practice file name for practice runs.
+
+## Nuxt service from Command Prompt
+
+The Nuxt service needs three windows: the simulator, the Python planning engine and the Nuxt web service. Node.js 22.9 or newer is required. Replace `<project directory>` with the project folder.
+
+### 1. One-time setup
+
+```cmd
+cd /d "<project directory>"
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+cd web
+npm install
+npm run build
+cd ..
+```
+
+Expected: pip installs Flask, python-dotenv and langchain-openai. `npm run build` ends with `Build complete`.
+
+### 2. Create .env
+
+```cmd
+copy .env.example .env
+.venv\Scripts\python.exe -c "import secrets; [print(secrets.token_urlsafe(32)) for _ in range(4)]"
+notepad .env
+```
+
+Paste the four printed values into `PLANNER_TOKEN`, `APPROVER_TOKEN`, `ENGINE_PLANNER_TOKEN` and `ENGINE_APPROVER_TOKEN`, one value each, then save. Store the planner and approver tokens in a password manager. Close the window that showed them, or run `cls`. For the unseen run, set `PLANNER_STATE_DB` to a new file name such as `planner-state-live.sqlite3`.
+
+`.env` is ignored by Git, but a project folder inside OneDrive is synchronized to the cloud. To keep secrets out of the file, leave the four token lines empty in `.env` and enter them with `set /p "NAME=Prompt: "` in each window instead. A value set in the window takes precedence over `.env`.
+
+### 3. Check ports
+
+```cmd
+netstat -ano | findstr ":8090 :8091 :8092" | findstr LISTENING
+```
+
+No output means the three ports are free.
+
+### 4. Start the simulator
+
+Use [the simulator steps](#3-start-the-simulator) from the Command Prompt section. The simulator does not read `.env`.
+
+### 5. Start the planning engine
+
+```cmd
+cd /d "<project directory>"
+.venv\Scripts\python.exe -B planning_engine.py
+```
+
+Expected output:
+
+```text
+ * Serving Flask app 'planner_service'
+ * Debug mode: off
+INFO replan_service draft_visible day=1 advisory=False fallback=False latency_ms=388.51
+```
+
+The engine listens on `127.0.0.1:8092` only and accepts only the engine tokens.
+
+### 6. Start the Nuxt service
+
+```cmd
+cd /d "<project directory>\web"
+npm start
+```
+
+Expected output:
+
+```text
+Listening on http://127.0.0.1:8091
+```
+
+`planner configuration error: set PLANNER_TOKEN to a secret of at least 32 characters without whitespace` means a token is missing, short or repeated. Fix `.env` and run `npm start` again. `../.env not found. Continuing without it.` means the tokens must come from the window.
+
+### 7. Verify
+
+```cmd
+curl -s http://127.0.0.1:8090/clock
+curl -s -o NUL -w "%{http_code}\n" http://127.0.0.1:8091/api/draft
+curl -s -o NUL -w "%{http_code}\n" http://127.0.0.1:8092/draft
+```
+
+Expected output: the Day 1 clock JSON, then `401`, then `401`. Open `http://127.0.0.1:8091/` and sign in with the planner or approver token. Engine tokens are not accepted by the web page.
+
+### 8. Stop
+
+Press `Ctrl+C` in the Nuxt window, then the engine window, then the simulator window.
 
 ## Evaluation and cost inputs
 

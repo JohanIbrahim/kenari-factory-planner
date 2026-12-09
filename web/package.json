@@ -1,0 +1,19 @@
+{
+  "name": "kenari-planner-web",
+  "private": true,
+  "type": "module",
+  "description": "Nuxt planner service for Kenari Electronics: sign-in, API, live updates and planner screens.",
+  "scripts": {
+    "build": "nuxt build",
+    "start": "node --env-file-if-exists=../.env scripts/start.mjs",
+    "dev": "nuxt dev --dotenv ../.env --host 127.0.0.1 --port 8091",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

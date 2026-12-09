@@ -6,6 +6,7 @@
 - [Setup and demo runbook](docs/runbook.md) covers dependencies, configuration, startup, practice, and the evaluator workflow.
 - [Planner screens](docs/screens.md) shows the four browser views from the clean-start practice rehearsal.
 - [Evaluation and AI cost](#final-evaluation--9-december-2026) reports baseline comparisons, parsing and explanation audits, latency, and token spend.
+- [Nuxt planner service](#nuxt-planner-service) describes the Nuxt web service, the internal Python planning engine, LangChain extraction and `.env` configuration.
 
 ### Delivery verification
 
@@ -180,15 +181,17 @@ snapshot = inbox.ingest(client.briefing())
   Facts carry source message IDs, verbatim evidence where safe to retain, confidence, and unknown
   fields. Quarantined notices retain their message IDs and omit the hostile text.
 
-Rules run locally by default. To opt into model extraction, import `OpenAIExtractor`
-from `inbox_harness` and supply `model=OpenAIExtractor(os.environ["OPENAI_API_KEY"])`
-to `InboxHarness`. This sends the inbox
-message text, calendar, and master catalog labels to the OpenAI Responses API with a strict
-response schema and zero tools. The model has no simulator client. A model-only reading is
+Rules run locally by default. To opt into model extraction, import `LangChainExtractor`
+from `inbox_harness` and supply `model=LangChainExtractor(os.environ["OPENAI_API_KEY"])`
+to `InboxHarness`. The extractor uses LangChain's `ChatOpenAI` with the OpenAI Responses API,
+a strict JSON response schema, `store=False`, no bound tools and no LangChain retries. This sends
+the inbox message text, calendar, and master catalog labels to OpenAI. The model has no simulator
+client, and a reply containing a tool call is rejected. A model-only reading is
 retained for review until corroborated by a deterministic reading. Unavailable or invalid model
 responses fall back to rules after at most two attempts per message by default, with a
-four-second HTTP timeout. INFO traces record the prompt version, a pseudonymous source token,
-outcome, and elapsed time. [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
+four-second request timeout. INFO traces record the prompt version, a pseudonymous source token,
+outcome, and elapsed time. LangChain (`langchain-openai`) is imported only when model
+extraction is enabled. [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs)
 
 Run the fixture and provider contract checks with `python -B -m unittest discover -s tests -v`.
 
@@ -283,6 +286,10 @@ no state revision token to make that final check atomic with same-day updates.
 
 ## Event-driven planner service
 
+The [Nuxt planner service](#nuxt-planner-service) is the browser-facing service. It runs this
+coordinator through `planning_engine.py` on a loopback port. The standalone Flask service below
+remains available for the evaluation scripts and the automated handoff rehearsal.
+
 Run `python -B planner_service.py` alongside the simulator. Set distinct
 `PLANNER_TOKEN` and `APPROVER_TOKEN` bearer secrets of at least 32 characters
 in the service environment. Defaults are `SIMULATOR_URL=http://127.0.0.1:8090`,
@@ -351,6 +358,86 @@ briefing. A new simulator event invalidates open confirmation dialogs and a
 stale request returns HTTP 409. The workspace distinguishes the approver’s
 decision from a confirmed manual execution or an accepted auto plan queued for
 close. The last simulator acceptance is shown separately in Changes.
+
+## Nuxt planner service
+
+The planner service runs on [Nuxt 4](https://nuxt.com/) with a Python planning engine behind it.
+
+```text
+Browser ───────────────────────────▶ Nuxt service (web/, port 8091; add TLS in front if remote)
+                                        • Vue screens: Materials, Jobs, Machines, Changes
+                                        • sign-in, roles, approver-only actions, security headers
+                                        • /api/* routes and the live /api/updates stream
+                                                │ loopback only, engine credential per role
+                                                ▼
+                                      Python planning engine (planning_engine.py, port 8092)
+                                        • replanning coordinator, inbox ledger, LangChain extraction
+                                        • material, production and joint planners, commit journal
+                                                │
+                                                ▼
+                                      Simulator (app/server.py, port 8090, unchanged)
+```
+
+The Nuxt server checks the browser token and its role, then calls the engine with a separate
+engine credential for that role. Browser tokens are not accepted by the engine and engine
+tokens are not accepted by Nuxt. The engine refuses to listen on a non-loopback address. The
+planning, purchasing, scheduling and validation code is the same Python code that produced the
+evaluation results.
+
+| Route | Access and behavior |
+| --- | --- |
+| `GET /` | The planner workspace. The page lists the hash of each inline script in its Content Security Policy. |
+| `GET /api/workspace`, `GET /api/draft`, `GET /api/metrics` | Either role. Read models from the engine. |
+| `GET /api/updates` | Either role. Server-sent events relayed from the engine. The browser reads it with `fetch`, so the token stays in a header. |
+| `POST /api/refresh` | Either role. Queues a fresh briefing read. |
+| `POST /api/commit`, `/api/reject`, `/api/resolve-commit` | Approver only. Same bodies as the engine endpoints above. Planner tokens receive HTTP 403. |
+
+### Configuration with .env
+
+Copy [.env.example](.env.example) to `.env` in the project folder and fill in four distinct
+secrets of at least 32 characters. `planning_engine.py` reads `.env` with python-dotenv, and
+`npm start` reads it with Node's `--env-file-if-exists`. A variable already set in the shell
+wins over the file. `.env` is listed in `.gitignore`. The simulator does not read `.env`.
+
+| Variable | Used by | Purpose |
+| --- | --- | --- |
+| `PLANNER_TOKEN`, `APPROVER_TOKEN` | Nuxt | Browser sign-in tokens for the two roles. |
+| `ENGINE_PLANNER_TOKEN`, `ENGINE_APPROVER_TOKEN` | Nuxt and engine | Internal credentials between Nuxt and the engine. |
+| `PLANNER_BIND`, `PLANNER_PORT` | Nuxt | Public listen address. Default `127.0.0.1:8091`. |
+| `ENGINE_URL` | Nuxt and engine | Loopback engine address. Default `http://127.0.0.1:8092`. |
+| `SIMULATOR_URL`, `PLANNER_STATE_DB` | Engine | Simulator address and submission journal. |
+| `PLANNER_ENABLE_MODEL`, `OPENAI_API_KEY`, `PLANNER_MODEL` | Engine | Optional LangChain extraction. Off by default. |
+
+### Build and run
+
+Node.js 22.9 or newer is required. From the project folder:
+
+```text
+python -m pip install -r requirements.txt
+cd web
+npm install
+npm run build
+```
+
+Start the simulator as before, then the engine from the project folder and the web service
+from `web/`, each in its own terminal:
+
+```text
+python -B planning_engine.py
+npm start
+```
+
+Open `http://127.0.0.1:8091/`. The [runbook](docs/runbook.md#nuxt-service-from-command-prompt)
+has the Command Prompt steps. Run the web service checks with `npm test` in `web/`.
+
+### Verification on this build
+
+On 9 December 2026 the Nuxt build passed 47 Python tests and 4 Node tests. A loopback
+end-to-end check on Practice 1 passed 26 of 26 checks covering roles, approver-only actions,
+oversized requests, stale revisions, security headers, the page policy, the update stream,
+rejection, approval and log redaction. One injected S2 breakdown became visible as a revised
+draft in 395 ms. That is a single observation. The latency benchmark and the evaluation tables
+were measured with the Flask service and have not been rerun on the Nuxt service.
 
 ## Final evaluation · 9 December 2026
 

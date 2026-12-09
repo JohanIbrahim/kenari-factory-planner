@@ -34,13 +34,17 @@ Simulator
                               ↓
                     revision and evidence views
                               ↓
+          Nuxt service: sign-in, roles, API, live updates, Vue screens
+                              ↓
                   approver → commit and journal
 
 Historical orders and supplier receipts → material projection
-Optional model provider → inbox extraction only
+Optional model provider through LangChain → inbox extraction only
 ```
 
-The simulator and baseline are separate from the planner service. `planner_client.py` is the HTTP boundary. `inbox_harness.py` owns event extraction and reconciliation. `material_planner.py` and `production_scheduler.py` propose purchases and runs. `joint_planner.py` validates their combined payload. `replan_service.py` owns the event loop and revision lifecycle. `planner_service.py` serves the authenticated API and browser shell, with read models in `planner_view.py` and a SQLite write guard in `commit_journal.py`.
+The simulator and baseline are separate from the planner service. `planner_client.py` is the HTTP boundary. `inbox_harness.py` owns event extraction and reconciliation. `material_planner.py` and `production_scheduler.py` propose purchases and runs. `joint_planner.py` validates their combined payload. `replan_service.py` owns the event loop and revision lifecycle. `planner_service.py` provides the authenticated engine API, with read models in `planner_view.py` and a SQLite write guard in `commit_journal.py`. `planning_engine.py` runs that API on a loopback port for the Nuxt service.
+
+The Nuxt service in `web/` is the browser-facing layer. Its Nitro server authenticates browser tokens, enforces the approver role, relays the engine's update stream and applies the security headers. It calls the engine with a separate engine credential for each role. Its Vue components render the four planner screens. Planning logic stays in Python because the tested scheduling, purchasing and validation code produced the evaluation results, and a rewrite would invalidate them. Configuration comes from the environment or a git-ignored `.env` file read by python-dotenv and Node.
 
 Scenario JSON is an input to the simulator only during planning. The evaluator may use scenario fixtures to run paired experiments. The planner uses live API responses and historical CSVs. Runtime explanations use validated facts, calculated projections, and observed previews.
 
@@ -48,7 +52,7 @@ Scenario JSON is an input to the simulator only during planning. The evaluator m
 
 | Task | Method | Why |
 | --- | --- | --- |
-| Parse inbox notices | Optional schema-constrained language model, with deterministic English and mixed Malay rules. | Free-form phrasing benefits from a language model. Rules give reproducible coverage and keep the workflow usable during provider failure. Uncorroborated or conflicting claims go to review. |
+| Parse inbox notices | Optional schema-constrained language model called through LangChain `ChatOpenAI` with no bound tools, with deterministic English and mixed Malay rules. | Free-form phrasing benefits from a language model. Rules give reproducible coverage and keep the workflow usable during provider failure. Uncorroborated or conflicting claims go to review. |
 | Reconcile orders and retain active facts | Deterministic comparison, deduplication, and expiry. | The live order book is authoritative. Replaying a message should preserve the same fact and should not apply another hold or delay. |
 | Forecast and purchase | Historical product volume and requested leads, supplier lateness quantiles, dated inventory balances, and constrained quantity and supplier comparisons. | Lead times, units, MOQs, multiples, and cost assumptions stay inspectable. Forecast demand remains separate from firm demand. |
 | Schedule and validate | Route-aware deterministic sequencing, exact simulator-style rounding, local resource replay, and dry-run reconciliation. | Capacity, stock, precedence, and overtime require consistent arithmetic. A language model has no tool access and cannot propose or submit a payload directly. |
@@ -80,7 +84,7 @@ One coordinator serializes submissions per simulator. It journals the revision b
 
 | Concern | Implementation and operating boundary |
 | --- | --- |
-| Credentials and network | Distinct environment-supplied bearer secrets for planners and approvers. Browser secrets stay in tab memory. Use a private simulator interface, one coordinator per simulator, and TLS in front of any remotely exposed planner service. The upstream simulator has no planner-role authentication. |
+| Credentials and network | Distinct bearer secrets for planners and approvers, from the environment or a git-ignored `.env` file. The Nuxt service holds separate engine credentials, and the engine listens on loopback only. Browser secrets stay in tab memory. Use a private simulator interface, one coordinator per simulator, and TLS in front of any remotely exposed planner service. The upstream simulator has no planner-role authentication. |
 | Untrusted messages | Treat inbox text as data. The versioned extraction prompt uses strict structured output, no tools, quoted source evidence, bounded fields, live ID validation, and quantity and date checks. Quarantined instructions are omitted from display. Browser evidence is rendered as text. |
 | Availability | Cache master data and run-scoped facts. A one-slot wake queue coalesces events. Generation checks discard stale work. Reconnect refreshes the briefing and may miss notices that cleared while offline because the simulator has no replay. |
 | Watchdog and fallback | The optional model gets a 450 ms refresh budget, at most one in-flight request, and a 10-second failure cooldown. The harness uses bounded retries within that budget and falls back to validated rules. If the joint plan cannot validate, the regular-hours fallback holds purchase decisions for review and still requires a clean dry run. |

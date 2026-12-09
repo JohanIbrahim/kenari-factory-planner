@@ -1,4 +1,3 @@
-import io
 import json
 import logging
 import sys
@@ -7,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from inbox_events import InvalidExtraction, candidate
-from inbox_harness import InboxHarness, OpenAIExtractor, PROMPT_VERSION
+from inbox_harness import RESPONSE_FORMAT, InboxHarness, LangChainExtractor, ModelUnavailable, PROMPT_VERSION
 from planner_client import MasterData
 
 
@@ -214,36 +213,69 @@ class InboxTest(unittest.TestCase):
         self.assertFalse(snapshot["active"])
         self.assertEqual(snapshot["review"][0]["sources"][0]["method"], "quarantined")
 
-    def test_provider_uses_strict_response_schema_and_rejects_tool_output(self):
-        provider = OpenAIExtractor("synthetic-test-key")
+    def test_langchain_provider_uses_strict_schema_and_rejects_tool_output(self):
+        from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
+
+        class ProviderDown(Exception):
+            pass
+
+        class FakeChat:
+            created, invoked, replies = [], [], []
+
+            def __init__(self, **options):
+                FakeChat.created.append(options)
+
+            def invoke(self, messages, **options):
+                FakeChat.invoked.append((messages, options))
+                reply = FakeChat.replies.pop(0)
+                if isinstance(reply, Exception):
+                    raise reply
+                return reply
+
+        usage = {"input_tokens": 2200, "output_tokens": 8, "total_tokens": 2208,
+                 "input_token_details": {"cache_read": 1024}}
+        FakeChat.replies = [
+            AIMessage(content='{"events": []}', usage_metadata=usage),
+            AIMessage(content="", usage_metadata=usage,
+                      tool_calls=[{"name": "commit", "args": {}, "id": "call-1"}]),
+            ProviderDown("provider echo"),
+        ]
+        provider = LangChainExtractor("synthetic-test-key")
         context = {"message": "Synthetic test notice"}
-        response = {"status": "completed", "usage": {"input_tokens": 2200, "output_tokens": 8,
-                                                       "input_tokens_details": {"cached_tokens": 1024}}, "output": [
-            {"type": "message", "role": "assistant", "content": [
-                {"type": "output_text", "text": '{"events": []}'}
-            ]}
-        ]}
-        with self.assertLogs("inbox_harness", level="INFO") as trace, patch(
-            "inbox_harness.urlopen", return_value=io.BytesIO(json.dumps(response).encode())
-        ) as open_request:
-            self.assertEqual(provider.extract(context, timeout=.3), {"events": []})
-            request = open_request.call_args.args[0]
-            body = json.loads(request.data)
-            self.assertEqual(open_request.call_args.kwargs["timeout"], .3)
-            self.assertEqual(body["tools"], [])
-            self.assertEqual(body["tool_choice"], "none")
-            self.assertFalse(body["store"])
-            self.assertIn(PROMPT_VERSION, body["instructions"])
-            self.assertTrue(body["text"]["format"]["strict"])
-            self.assertEqual(json.loads(body["input"]), context)
-        self.assertIn("input_tokens=2200 output_tokens=8 cached_input_tokens=1024", trace.output[0])
-        response["output"].append({"type": "function_call", "name": "commit"})
-        with self.assertLogs("inbox_harness", level="INFO") as trace, patch(
-            "inbox_harness.urlopen", return_value=io.BytesIO(json.dumps(response).encode())
-        ):
-            with self.assertRaises(InvalidExtraction):
-                provider.extract(context, timeout=.3)
-        self.assertIn("output_tokens=8", trace.output[0])
+        with patch("inbox_harness._langchain", return_value=(FakeChat, SystemMessage, HumanMessage, ProviderDown)):
+            with self.assertLogs("inbox_harness", level="INFO") as trace:
+                self.assertEqual(provider.extract(context, timeout=.3), {"events": []})
+            options = FakeChat.created[0]
+            self.assertEqual((options["timeout"], options["max_retries"], options["store"]), (.3, 0, False))
+            self.assertNotIn("tools", options)
+            messages, call = FakeChat.invoked[0]
+            self.assertEqual(call, {"response_format": RESPONSE_FORMAT})
+            self.assertTrue(call["response_format"]["json_schema"]["strict"])
+            self.assertIn(PROMPT_VERSION, messages[0].content)
+            self.assertEqual(json.loads(messages[1].content), context)
+            self.assertIn("input_tokens=2200 output_tokens=8 cached_input_tokens=1024", trace.output[0])
+            with self.assertLogs("inbox_harness", level="INFO") as trace:
+                with self.assertRaises(InvalidExtraction):
+                    provider.extract(context, timeout=.3)
+            self.assertIn("output_tokens=8", trace.output[0])
+            with self.assertLogs("inbox_harness", level="INFO") as trace:
+                with self.assertRaises(ModelUnavailable):
+                    provider.extract(context, timeout=.3)
+            self.assertIn("status=unreported", trace.output[0])
+            self.assertNotIn("provider echo", "\n".join(trace.output))
+
+    def test_langchain_request_payload_binds_no_tools(self):
+        from langchain_core.messages import HumanMessage, SystemMessage
+
+        chat = LangChainExtractor("synthetic-test-key").chat_model(.3)
+        payload = chat._get_request_payload([SystemMessage("prompt"), HumanMessage("{}")],
+                                            response_format=RESPONSE_FORMAT)
+        self.assertNotIn("tools", payload)
+        self.assertFalse(payload["store"])
+        self.assertEqual(payload["max_output_tokens"], 1800)
+        self.assertEqual(payload["text"]["format"]["name"], "inbox_facts")
+        self.assertTrue(payload["text"]["format"]["strict"])
+        self.assertEqual((chat.root_client.timeout, chat.root_client.max_retries), (.3, 0))
 
 
 if __name__ == "__main__":

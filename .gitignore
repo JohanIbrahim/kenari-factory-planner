@@ -4,3 +4,7 @@ demo-prep-notes.md
 __pycache__/
 .venv/
 .env
+web/node_modules/
+web/.nuxt/
+web/.output/
+web/.data/

@@ -10,7 +10,7 @@ from functools import wraps
 from flask import Flask, Response, g, jsonify, render_template, request
 
 from commit_journal import CommitJournal
-from inbox_harness import OpenAIExtractor
+from inbox_harness import LangChainExtractor
 from planner_client import PlannerAPIError, PlannerClient
 from replan_service import ReplanCoordinator, RequestRejected
 
@@ -126,22 +126,37 @@ def create_app(coordinator, planner_token, approver_token):
     return app
 
 
-def main():
+ENV_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+
+
+def load_environment(path=ENV_FILE):
+    """Read the project .env file if present. Variables already set in the process take precedence."""
+    from dotenv import load_dotenv
+    return load_dotenv(path, override=False)
+
+
+def serve(*, bind, port, planner_token, approver_token):
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
     logging.getLogger("werkzeug").setLevel(logging.ERROR)
     client = PlannerClient(os.getenv("SIMULATOR_URL", "http://127.0.0.1:8090"), timeout=2)
     journal = CommitJournal(os.getenv("PLANNER_STATE_DB", "planner-state.sqlite3"), client.base_url)
     model = None
     if os.getenv("PLANNER_ENABLE_MODEL") == "1":
-        model = OpenAIExtractor(os.getenv("OPENAI_API_KEY"), model=os.getenv("PLANNER_MODEL", "gpt-4o-mini"))
+        model = LangChainExtractor(os.getenv("OPENAI_API_KEY"), model=os.getenv("PLANNER_MODEL", "gpt-4o-mini"))
     coordinator = ReplanCoordinator(client, model=model, journal=journal)
-    app = create_app(coordinator, os.getenv("PLANNER_TOKEN"), os.getenv("APPROVER_TOKEN"))
+    app = create_app(coordinator, planner_token, approver_token)
     coordinator.start()
     try:
-        app.run(host=os.getenv("PLANNER_BIND", "127.0.0.1"), port=int(os.getenv("PLANNER_PORT", "8091")),
-                threaded=True, use_reloader=False)
+        app.run(host=bind, port=port, threaded=True, use_reloader=False)
     finally:
         coordinator.stop()
+
+
+def main():
+    """Standalone Flask workspace. The Nuxt service uses planning_engine.py instead."""
+    load_environment()
+    serve(bind=os.getenv("PLANNER_BIND", "127.0.0.1"), port=int(os.getenv("PLANNER_PORT", "8091")),
+          planner_token=os.getenv("PLANNER_TOKEN"), approver_token=os.getenv("APPROVER_TOKEN"))
 
 
 if __name__ == "__main__":

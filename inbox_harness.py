@@ -8,9 +8,6 @@ import logging
 import re
 import secrets
 import time
-from http.client import HTTPException
-from urllib.error import HTTPError
-from urllib.request import Request, urlopen
 
 from inbox_events import (
     HOSTILE, MODEL_SCHEMA, ORDER_KINDS, InboxMessage, InvalidExtraction, candidate,
@@ -75,21 +72,33 @@ def model_request(model, context):
     }
 
 
-def _log_usage(result):
-    usage = result.get("usage") if isinstance(result, dict) else None
+RESPONSE_FORMAT = {"type": "json_schema",
+                   "json_schema": {"name": "inbox_facts", "strict": True, "schema": MODEL_SCHEMA}}
+
+
+def _log_usage(usage):
+    """Log provider-reported token counts from a LangChain ``usage_metadata`` mapping."""
     if not isinstance(usage, dict):
         LOGGER.info("inbox_provider_usage version=%s status=unreported", PROMPT_VERSION)
         return
-    prompt, completion = usage.get("input_tokens"), usage.get("output_tokens")
-    details = usage.get("input_tokens_details")
-    cached = details.get("cached_tokens") if isinstance(details, dict) else None
-    totals = [value if type(value) is int and value >= 0 else None for value in (prompt, completion, cached)]
+    details = usage.get("input_token_details")
+    cached = details.get("cache_read") if isinstance(details, dict) else None
+    totals = [value if type(value) is int and value >= 0 else None
+              for value in (usage.get("input_tokens"), usage.get("output_tokens"), cached)]
     LOGGER.info("inbox_provider_usage version=%s input_tokens=%s output_tokens=%s cached_input_tokens=%s",
                 PROMPT_VERSION, *totals)
 
 
-class OpenAIExtractor:
-    """Opt-in Responses API transport with strict JSON output and no tools."""
+def _langchain():
+    """Import LangChain only when model extraction is enabled; rules need no provider packages."""
+    from langchain_core.messages import HumanMessage, SystemMessage
+    from langchain_openai import ChatOpenAI
+    from openai import APIError
+    return ChatOpenAI, SystemMessage, HumanMessage, APIError
+
+
+class LangChainExtractor:
+    """Opt-in LangChain ChatOpenAI transport with strict JSON output and no tools."""
 
     def __init__(self, api_key, *, model="gpt-4o-mini"):
         if not api_key:
@@ -97,46 +106,36 @@ class OpenAIExtractor:
         self._api_key = api_key
         self.model = model
 
+    def chat_model(self, timeout):
+        chat_openai = _langchain()[0]
+        # No tools are bound. Retries are left to InboxHarness so the refresh budget stays bounded.
+        return chat_openai(model=self.model, api_key=self._api_key, timeout=timeout, max_retries=0,
+                           max_tokens=1800, use_responses_api=True, store=False)
+
     def extract(self, context, *, timeout):
-        body = model_request(self.model, context)
-        request = Request(
-            "https://api.openai.com/v1/responses", json.dumps(body).encode("utf-8"),
-            {"Authorization": f"Bearer {self._api_key}", "Content-Type": "application/json"},
-            method="POST",
-        )
-        result = None
+        _, system_message, human_message, api_error = _langchain()
+        messages = [system_message(PROMPT), human_message(json.dumps(context, ensure_ascii=False))]
+        reply = None
         try:
-            with urlopen(request, timeout=timeout) as response:
-                raw = response.read(MAX_RESPONSE + 1)
-            if len(raw) > MAX_RESPONSE:
-                raise InvalidExtraction("provider response exceeds limit")
-            result = json.loads(raw)
-            if result["status"] != "completed":
-                raise InvalidExtraction("provider did not complete the response")
-            texts = []
-            for item in result["output"]:
-                if item["type"] == "reasoning":
-                    continue
-                if item["type"] != "message" or item["role"] != "assistant":
-                    raise InvalidExtraction("unexpected response item")
-                for part in item["content"]:
-                    if part["type"] != "output_text":
-                        raise InvalidExtraction("unexpected response content")
-                    texts.append(part["text"])
-            if len(texts) != 1:
+            reply = self.chat_model(timeout).invoke(messages, response_format=RESPONSE_FORMAT)
+            if reply.tool_calls or reply.invalid_tool_calls:
+                raise InvalidExtraction("unexpected tool call")
+            if reply.additional_kwargs.get("refusal"):
+                raise InvalidExtraction("provider refused the request")
+            text = reply.text
+            if not isinstance(text, str) or not text.strip():
                 raise InvalidExtraction("expected one JSON response")
-            return json.loads(texts[0])
-        except HTTPError as exc:
-            exc.close()
-            raise ModelUnavailable("provider request failed") from exc
-        except (OSError, HTTPException) as exc:
-            raise ModelUnavailable("provider request failed") from exc
+            if len(text) > MAX_RESPONSE:
+                raise InvalidExtraction("provider response exceeds limit")
+            return json.loads(text)
         except InvalidExtraction:
             raise
-        except (KeyError, TypeError, ValueError) as exc:
+        except (api_error, OSError, TimeoutError) as exc:
+            raise ModelUnavailable("provider request failed") from exc
+        except (AttributeError, KeyError, TypeError, ValueError) as exc:
             raise InvalidExtraction("malformed provider response") from exc
         finally:
-            _log_usage(result)
+            _log_usage(getattr(reply, "usage_metadata", None))
 
 
 def _order_reconciliation(fact, orders, observed):
