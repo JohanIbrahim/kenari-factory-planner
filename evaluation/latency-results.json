@@ -1,0 +1,45 @@
+{
+  "bursts": {
+    "events_per_burst": 10,
+    "max_ms": 1424.3,
+    "p95_ms": 1424.3,
+    "samples": 10
+  },
+  "concurrent_planners": {
+    "max_ms": 842.0,
+    "p95_ms": 842.0,
+    "readers": 12,
+    "samples": 10
+  },
+  "model_failure": {
+    "max_ms": 1146.1,
+    "p95_ms": 1146.1,
+    "provider_calls": 1,
+    "samples": 10
+  },
+  "practice": {
+    "auto_closed_day": 1,
+    "missed_day": 2,
+    "reset_to_day": 1,
+    "skipped_day": 3
+  },
+  "practice_disabled": {
+    "/clock": 403,
+    "/clock/skip": 403,
+    "/inject": 403,
+    "/reset": 403
+  },
+  "queue": {
+    "coalesced_events": 80,
+    "latency_target_ms": 1500,
+    "max_ms": 1410.37,
+    "p95_ms": 1410.37,
+    "queue_capacity": 1,
+    "queue_depth": 0,
+    "sample_count": 11,
+    "simulator_events": 100,
+    "stale_drafts_discarded": 10
+  },
+  "reconnect_refreshed": true,
+  "target_p95_ms": 1500
+}

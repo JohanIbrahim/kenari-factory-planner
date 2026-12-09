@@ -1,0 +1,24 @@
+{
+  "cost": {
+    "expedite": 0.0,
+    "holding": 1059.82,
+    "late_penalty": 62250.0,
+    "obsolete": 0,
+    "overtime": 0.0,
+    "waste": 0.0
+  },
+  "day": 26,
+  "kpi": {
+    "idle_minutes_lost": 0,
+    "late_days": 37,
+    "on_time": 38,
+    "on_time_pct": 61.3,
+    "open_orders": 14,
+    "orders_done": 48,
+    "orders_total": 62,
+    "shortage_events": 2,
+    "shortage_units": 153
+  },
+  "scenario": "practice2",
+  "total_cost": 63309.82
+}

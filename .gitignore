@@ -1,0 +1,6 @@
+planner-state*.sqlite3
+demo-prep-notes.md
+*.zip
+__pycache__/
+.venv/
+.env

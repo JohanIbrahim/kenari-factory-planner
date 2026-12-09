@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#152623">
+  <title>Planning Desk · Kenari Electronics</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='planner.css') }}">
+  <script defer src="{{ url_for('static', filename='planner.js') }}"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to workspace</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">K<span>·</span></span>
+        <div><strong>Planning Desk</strong><span>Kenari Electronics</span></div>
+      </div>
+      <nav aria-label="Planner sections" class="navigation">
+        <button type="button" data-pane="materials" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span>Materials</button>
+        <button type="button" data-pane="jobs"><span class="nav-icon" aria-hidden="true">☷</span>Jobs</button>
+        <button type="button" data-pane="machines"><span class="nav-icon" aria-hidden="true">⊞</span>Machines</button>
+        <button type="button" data-pane="changes"><span class="nav-icon" aria-hidden="true">⇄</span>Changes</button>
+      </nav>
+      <div class="sidebar-footer">
+        <span id="connection" class="connection">Offline</span>
+        <button type="button" id="session-button">Sign in</button>
+      </div>
+    </aside>
+    <div class="surface">
+      <header class="topbar">
+        <div class="day-context">
+          <div><span class="micro">Simulator</span><strong id="sim-day">Day —</strong></div>
+          <span id="sim-date" class="context-date"></span>
+        </div>
+        <div class="header-controls">
+          <span id="mode" class="badge neutral" hidden></span>
+          <span id="role" class="badge neutral" hidden></span>
+          <button id="refresh" class="button quiet" type="button" disabled>Refresh</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="section-heading">
+          <div><h1 id="pane-title">Materials</h1><p id="pane-description"></p></div>
+          <span id="projection-window" class="projection-window"></span>
+        </div>
+        <section class="plan-bar" aria-label="Current plan">
+          <div class="plan-identity">
+            <span id="plan-state" class="badge neutral">Signed out</span>
+            <div><strong id="plan-label">Sign in to open the workspace</strong><span id="plan-detail"></span></div>
+          </div>
+          <div id="actions" class="actions" hidden>
+            <button type="button" id="reject" class="button secondary">Reject draft</button>
+            <button type="button" id="approve" class="button primary">Approve &amp; submit</button>
+          </div>
+        </section>
+        <p id="status-message" class="notice" role="status" hidden></p>
+        <section id="pane" aria-labelledby="pane-title"></section>
+      </main>
+    </div>
+  </div>
+  <dialog id="login-dialog" aria-labelledby="login-title">
+    <form id="login-form">
+      <div class="dialog-mark" aria-hidden="true">K<span>·</span></div>
+      <h2 id="login-title">Open Planning Desk</h2>
+      <p>Enter your planner or approver access token.</p>
+      <label for="access-token">Access token</label>
+      <input id="access-token" name="access-token" type="password" required autocomplete="off">
+      <p id="login-error" class="error" role="alert" hidden></p>
+      <button class="button primary full" type="submit">Sign in</button>
+    </form>
+  </dialog>
+  <dialog id="decision-dialog" aria-labelledby="decision-title">
+    <h2 id="decision-title"></h2>
+    <p id="decision-copy"></p>
+    <ul id="decision-flags" class="reason-list"></ul>
+    <p id="decision-error" class="error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="button" id="cancel-decision" class="button secondary">Cancel</button>
+      <button type="button" id="confirm-decision" class="button primary"></button>
+    </div>
+  </dialog>
+</body>
+</html>

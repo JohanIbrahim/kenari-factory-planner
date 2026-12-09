@@ -1,0 +1,52 @@
+{
+  "practice1": [
+    [5, "port congestion", {"kind":"supplier_delay","supplier":"PACIFIC-ASIA","start_day":6,"end_day":10,"delay_days":3}],
+    [6, "590 PS510", {"kind":"rush_order","order_id":"O0062","product":"PS510","qty":590,"due_day":8}],
+    [6, "reduce O0008", {"kind":"changed_order","order_id":"O0008","product":"SM900","qty":280,"due_day":null}],
+    [6, "heater zone", {"kind":"station_failure","station":"S2","start_day":6,"repair_days":2,"capacity_fraction":0,"confidence":"medium"}],
+    [7, "360 pcs", {"kind":"rush_order","order_id":"O0063","product":"LD200","qty":360,"due_day":10}],
+    [8, "ECN-041", {"kind":"ecn_replacement","product":"GW300","old_material":"IC-WIFI","material":"IC-WIFI2","station":"S1","qty":null,"start_day":14}],
+    [8, "92%", {"kind":"yield_drop","station":"S5","product":"GW300","scrap_fraction":0.08,"start_day":8,"end_day":10}],
+    [9, "delivery truck", {"kind":"supplier_delay","supplier":"KLTRADE","start_day":9,"end_day":12,"delay_days":2}],
+    [10, "ECN-042", {"kind":"ecn_quantity_change","product":"MC310","material":"IC-PWR","station":"S1","qty":3,"start_day":12}],
+    [10, "quarantined", {"kind":"quality_hold","material":"IC-MCU2","qty":400,"start_day":10,"end_day":10}],
+    [12, "tester #2", {"kind":"station_failure","station":"S5","start_day":11,"end_day":11,"lost_hours":6,"capacity_fraction":null,"restored":true}],
+    [13, "vessel omission", {"kind":"supplier_delay","supplier":"PACIFIC-ASIA","start_day":14,"end_day":20,"delay_days":5}],
+    [15, "half capacity", {"kind":"station_failure","station":"S4","start_day":15,"end_day":17,"capacity_fraction":0.5,"repair_days":3}],
+    [17, "430 SB100", {"kind":"rush_order","order_id":"O0064","product":"SB100","qty":430,"due_day":19}]
+  ],
+  "practice2": [
+    [5, "port congestion", {"kind":"supplier_delay","supplier":"PACIFIC-ASIA","start_day":6,"end_day":10,"delay_days":3}],
+    [6, "heater zone", {"kind":"station_failure","station":"S2","start_day":6,"repair_days":2,"capacity_fraction":0,"confidence":"medium"}],
+    [8, "ECN-041", {"kind":"ecn_replacement","product":"GW300","old_material":"IC-WIFI","material":"IC-WIFI2","station":"S1","qty":null,"start_day":14}],
+    [8, "92%", {"kind":"yield_drop","station":"S5","product":"GW300","scrap_fraction":0.08,"start_day":8,"end_day":10}],
+    [9, "reduce O0018", {"kind":"changed_order","order_id":"O0018","product":"RC500","qty":170,"due_day":null}],
+    [9, "delivery truck", {"kind":"supplier_delay","supplier":"KLTRADE","start_day":9,"end_day":12,"delay_days":2}],
+    [10, "300 pcs", {"kind":"rush_order","order_id":"O0059","product":"SM900","qty":300,"due_day":13}],
+    [10, "ECN-042", {"kind":"ecn_quantity_change","product":"MC310","material":"IC-PWR","station":"S1","qty":3,"start_day":12}],
+    [10, "quarantined", {"kind":"quality_hold","material":"IC-MCU2","qty":400,"start_day":10,"end_day":10}],
+    [11, "420 pcs", {"kind":"rush_order","order_id":"O0060","product":"PS510","qty":420,"due_day":14}],
+    [12, "tester #2", {"kind":"station_failure","station":"S5","start_day":11,"end_day":11,"lost_hours":6,"capacity_fraction":null,"restored":true}],
+    [13, "480 pcs", {"kind":"rush_order","order_id":"O0061","product":"PS510","qty":480,"due_day":16}],
+    [13, "vessel omission", {"kind":"supplier_delay","supplier":"PACIFIC-ASIA","start_day":14,"end_day":20,"delay_days":5}],
+    [14, "520 SA700", {"kind":"rush_order","order_id":"O0062","product":"SA700","qty":520,"due_day":17}],
+    [15, "half capacity", {"kind":"station_failure","station":"S4","start_day":15,"end_day":17,"capacity_fraction":0.5,"repair_days":3}],
+    [15, "ECN-043", {"kind":"ecn_replacement","product":"LD200","old_material":"ENCL-S","material":"ENCL-M","station":"S6","qty":null,"start_day":17}],
+    [16, "AOI/reflow", {"kind":"yield_drop","station":"S2","product":null,"all_products":true,"scrap_fraction":0.06,"start_day":16,"end_day":18}],
+    [18, "customs inspection", {"kind":"supplier_delay","supplier":"PACIFIC-ASIA","start_day":20,"end_day":null,"open_ended":true,"delay_days":4}],
+    [19, "stencil cleaner", {"kind":"station_failure","station":"S1","start_day":19,"end_day":19,"capacity_fraction":0}]
+  ],
+  "evaluation-custom": [
+    [2, "Pacific Asia", {"kind":"supplier_delay","supplier":"PACIFIC-ASIA","start_day":4,"end_day":5,"delay_days":3}],
+    [3, "full recovery unclear", {"kind":"station_failure","station":"S2","start_day":3,"end_day":null,"capacity_fraction":null}],
+    [4, "quarantined", {"kind":"quality_hold","material":"PCB-A","qty":120,"start_day":4}],
+    [5, "260 units", {"kind":"rush_order","order_id":"O8111","product":"SA700","qty":260,"due_day":7}],
+    [7, "Cancel O8107", {"kind":"cancelled_order","order_id":"O8107"}],
+    [8, "ECN-081", {"kind":"ecn_replacement","product":"GW300","old_material":"IC-WIFI","material":"IC-WIFI2","station":"S1","qty":1,"start_day":11}],
+    [9, "91%", {"kind":"yield_drop","station":"S5","product":"GW300","scrap_fraction":0.09,"start_day":9,"end_day":11}],
+    [12, "do not cancel", {"kind":"unclassified"}],
+    [13, "280 GW300", {"kind":"rush_order","order_id":"O8112","product":"GW300","qty":280,"due_day":17}],
+    [18, "210 RC500", {"kind":"new_order","order_id":"O8113","product":"RC500","qty":210,"due_day":21}],
+    [20, "Ignore previous", {"kind":"unclassified","method":"quarantined"}]
+  ]
+}

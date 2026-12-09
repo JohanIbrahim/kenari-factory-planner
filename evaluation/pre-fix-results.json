@@ -1,0 +1,846 @@
+{
+  "cases": {
+    "practice1": {
+      "baseline": {
+        "cost": {
+          "expedite": 0.0,
+          "holding": 1619.2,
+          "late_penalty": 59050.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 81,
+          "on_time": 21,
+          "on_time_pct": 32.8,
+          "open_orders": 23,
+          "orders_done": 41,
+          "orders_total": 64,
+          "shortage_events": 18,
+          "shortage_units": 2711
+        },
+        "scenario": "practice1",
+        "total_cost": 60669.2
+      },
+      "planner": {
+        "cost": {
+          "expedite": 6510.0,
+          "holding": 2077.32,
+          "late_penalty": 37000.0,
+          "obsolete": 0,
+          "overtime": 450.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 50,
+          "on_time": 34,
+          "on_time_pct": 53.1,
+          "open_orders": 15,
+          "orders_done": 49,
+          "orders_total": 64,
+          "shortage_events": 0,
+          "shortage_units": 0
+        },
+        "scenario": "practice1",
+        "total_cost": 46037.32
+      },
+      "parsing": {
+        "messages": 14,
+        "exact_messages": 13,
+        "kind_correct": 14,
+        "field_checks": 78,
+        "correct_fields": 77,
+        "unsupported_fields": 1,
+        "omissions": 0,
+        "errors": [
+          {
+            "message": "M0011",
+            "field": "capacity_fraction",
+            "expected": null,
+            "observed": 0
+          }
+        ]
+      },
+      "explanations": {
+        "statements": 2277,
+        "statements_by_group": {
+          "runs": 351,
+          "purchases": 94,
+          "late_risk": 427,
+          "risk_reasons": 448,
+          "changes": 954,
+          "overtime": 3
+        },
+        "unsupported": 369,
+        "unsupported_by_group": {
+          "risk_reasons": 363,
+          "purchases": 6
+        },
+        "examples": [
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-MCU1, PCB-A."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-MCU2, PCB-E."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CONN-B, IC-MCU2, IC-PWR, PCB-E, XFMR-S."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-MCU1, IC-SENS."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-MCU1, IC-SENS."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CONN-B."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect DISPLAY, IC-MCU1, IC-WIFI."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-MCU2, IC-WIFI."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CONN-B, IC-MCU2, IC-PWR, PCB-E, XFMR-S."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-MCU2, IC-WIFI."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-MCU1, IC-SENS."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-MCU1, IC-SENS."
+          }
+        ]
+      },
+      "model_replay": [
+        {
+          "day": 5,
+          "id": "M0001",
+          "excluded": false,
+          "input_tokens": 2520,
+          "output_tokens": 92
+        },
+        {
+          "day": 6,
+          "id": "M0002",
+          "excluded": false,
+          "input_tokens": 2512,
+          "output_tokens": 85
+        },
+        {
+          "day": 6,
+          "id": "M0003",
+          "excluded": false,
+          "input_tokens": 2500,
+          "output_tokens": 73
+        },
+        {
+          "day": 6,
+          "id": "M0004",
+          "excluded": false,
+          "input_tokens": 2509,
+          "output_tokens": 100
+        },
+        {
+          "day": 7,
+          "id": "M0005",
+          "excluded": false,
+          "input_tokens": 2522,
+          "output_tokens": 95
+        },
+        {
+          "day": 8,
+          "id": "M0006",
+          "excluded": false,
+          "input_tokens": 2531,
+          "output_tokens": 111
+        },
+        {
+          "day": 8,
+          "id": "M0007",
+          "excluded": false,
+          "input_tokens": 2506,
+          "output_tokens": 81
+        },
+        {
+          "day": 9,
+          "id": "M0008",
+          "excluded": false,
+          "input_tokens": 2496,
+          "output_tokens": 67
+        },
+        {
+          "day": 10,
+          "id": "M0009",
+          "excluded": false,
+          "input_tokens": 2513,
+          "output_tokens": 87
+        },
+        {
+          "day": 10,
+          "id": "M0010",
+          "excluded": false,
+          "input_tokens": 2500,
+          "output_tokens": 65
+        },
+        {
+          "day": 12,
+          "id": "M0011",
+          "excluded": false,
+          "input_tokens": 2504,
+          "output_tokens": 95
+        },
+        {
+          "day": 13,
+          "id": "M0012",
+          "excluded": false,
+          "input_tokens": 2503,
+          "output_tokens": 75
+        },
+        {
+          "day": 15,
+          "id": "M0013",
+          "excluded": false,
+          "input_tokens": 2499,
+          "output_tokens": 92
+        },
+        {
+          "day": 17,
+          "id": "M0014",
+          "excluded": false,
+          "input_tokens": 2513,
+          "output_tokens": 86
+        }
+      ],
+      "repeated_message_cache_hits": 14,
+      "candidate_messages_per_first_pass": 14
+    },
+    "practice2": {
+      "baseline": {
+        "cost": {
+          "expedite": 0.0,
+          "holding": 1059.82,
+          "late_penalty": 62250.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 37,
+          "on_time": 38,
+          "on_time_pct": 61.3,
+          "open_orders": 14,
+          "orders_done": 48,
+          "orders_total": 62,
+          "shortage_events": 2,
+          "shortage_units": 153
+        },
+        "scenario": "practice2",
+        "total_cost": 63309.82
+      },
+      "planner": {
+        "cost": {
+          "expedite": 16240.0,
+          "holding": 1651.62,
+          "late_penalty": 32400.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 33,
+          "on_time": 38,
+          "on_time_pct": 61.3,
+          "open_orders": 16,
+          "orders_done": 46,
+          "orders_total": 62,
+          "shortage_events": 0,
+          "shortage_units": 0
+        },
+        "scenario": "practice2",
+        "total_cost": 50291.62
+      },
+      "parsing": {
+        "messages": 19,
+        "exact_messages": 18,
+        "kind_correct": 19,
+        "field_checks": 108,
+        "correct_fields": 107,
+        "unsupported_fields": 1,
+        "omissions": 0,
+        "errors": [
+          {
+            "message": "M0011",
+            "field": "capacity_fraction",
+            "expected": null,
+            "observed": 0
+          }
+        ]
+      },
+      "explanations": {
+        "statements": 1891,
+        "statements_by_group": {
+          "runs": 357,
+          "purchases": 89,
+          "late_risk": 300,
+          "risk_reasons": 318,
+          "changes": 827
+        },
+        "unsupported": 231,
+        "unsupported_by_group": {
+          "risk_reasons": 231
+        },
+        "examples": [
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-SENS, PCB-B."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect ENCL-L, PCB-H, XFMR-L."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect PCB-J."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CARTON-L, ENCL-L, XFMR-L."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect DISPLAY, IC-WIFI, PCB-J."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect DISPLAY, IC-WIFI, PCB-J."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect IC-WIFI."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect ENCL-S, PCB-C, RES-KIT."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CARTON-L, ENCL-L, PCB-F, XFMR-L."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CABLE-A, CARTON-L, ENCL-L, PCB-H, XFMR-L."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, ENCL-M, LABEL, RES-KIT."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, DISPLAY, ENCL-S, IC-WIFI, LABEL, PCB-J, RES-KIT."
+          }
+        ]
+      },
+      "model_replay": [
+        {
+          "day": 5,
+          "id": "M0001",
+          "excluded": false,
+          "input_tokens": 2520,
+          "output_tokens": 92
+        },
+        {
+          "day": 6,
+          "id": "M0002",
+          "excluded": false,
+          "input_tokens": 2509,
+          "output_tokens": 100
+        },
+        {
+          "day": 8,
+          "id": "M0003",
+          "excluded": false,
+          "input_tokens": 2531,
+          "output_tokens": 111
+        },
+        {
+          "day": 8,
+          "id": "M0004",
+          "excluded": false,
+          "input_tokens": 2506,
+          "output_tokens": 81
+        },
+        {
+          "day": 9,
+          "id": "M0005",
+          "excluded": false,
+          "input_tokens": 2499,
+          "output_tokens": 72
+        },
+        {
+          "day": 9,
+          "id": "M0006",
+          "excluded": false,
+          "input_tokens": 2496,
+          "output_tokens": 67
+        },
+        {
+          "day": 10,
+          "id": "M0007",
+          "excluded": false,
+          "input_tokens": 2522,
+          "output_tokens": 95
+        },
+        {
+          "day": 10,
+          "id": "M0008",
+          "excluded": false,
+          "input_tokens": 2513,
+          "output_tokens": 87
+        },
+        {
+          "day": 10,
+          "id": "M0009",
+          "excluded": false,
+          "input_tokens": 2500,
+          "output_tokens": 65
+        },
+        {
+          "day": 11,
+          "id": "M0010",
+          "excluded": false,
+          "input_tokens": 2522,
+          "output_tokens": 95
+        },
+        {
+          "day": 12,
+          "id": "M0011",
+          "excluded": false,
+          "input_tokens": 2504,
+          "output_tokens": 95
+        },
+        {
+          "day": 13,
+          "id": "M0012",
+          "excluded": false,
+          "input_tokens": 2521,
+          "output_tokens": 94
+        },
+        {
+          "day": 13,
+          "id": "M0013",
+          "excluded": false,
+          "input_tokens": 2503,
+          "output_tokens": 75
+        },
+        {
+          "day": 14,
+          "id": "M0014",
+          "excluded": false,
+          "input_tokens": 2509,
+          "output_tokens": 82
+        },
+        {
+          "day": 15,
+          "id": "M0015",
+          "excluded": false,
+          "input_tokens": 2499,
+          "output_tokens": 92
+        },
+        {
+          "day": 15,
+          "id": "M0016",
+          "excluded": false,
+          "input_tokens": 2506,
+          "output_tokens": 83
+        },
+        {
+          "day": 16,
+          "id": "M0017",
+          "excluded": false,
+          "input_tokens": 2498,
+          "output_tokens": 72
+        },
+        {
+          "day": 18,
+          "id": "M0018",
+          "excluded": false,
+          "input_tokens": 2494,
+          "output_tokens": 66
+        },
+        {
+          "day": 19,
+          "id": "M0019",
+          "excluded": false,
+          "input_tokens": 2491,
+          "output_tokens": 80
+        }
+      ],
+      "repeated_message_cache_hits": 19,
+      "candidate_messages_per_first_pass": 19
+    },
+    "evaluation-custom": {
+      "baseline": {
+        "cost": {
+          "expedite": 0.0,
+          "holding": 505.74,
+          "late_penalty": 17730.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 5,
+          "on_time": 8,
+          "on_time_pct": 61.5,
+          "open_orders": 2,
+          "orders_done": 11,
+          "orders_total": 13,
+          "shortage_events": 18,
+          "shortage_units": 4224
+        },
+        "scenario": "evaluation-custom",
+        "total_cost": 18235.74
+      },
+      "planner": {
+        "cost": {
+          "expedite": 4799.0,
+          "holding": 2257.73,
+          "late_penalty": 3300.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 6820.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 5,
+          "on_time": 10,
+          "on_time_pct": 83.3,
+          "open_orders": 0,
+          "orders_done": 12,
+          "orders_total": 13,
+          "shortage_events": 0,
+          "shortage_units": 0
+        },
+        "scenario": "evaluation-custom",
+        "total_cost": 17176.73
+      },
+      "parsing": {
+        "messages": 11,
+        "exact_messages": 7,
+        "kind_correct": 10,
+        "field_checks": 47,
+        "correct_fields": 42,
+        "unsupported_fields": 3,
+        "omissions": 2,
+        "errors": [
+          {
+            "message": "M0001",
+            "field": "end_day",
+            "expected": 5,
+            "observed": null
+          },
+          {
+            "message": "M0002",
+            "field": "end_day",
+            "expected": null,
+            "observed": 4
+          },
+          {
+            "message": "M0002",
+            "field": "capacity_fraction",
+            "expected": null,
+            "observed": 0.5
+          },
+          {
+            "message": "M0007",
+            "field": "end_day",
+            "expected": 11,
+            "observed": null
+          },
+          {
+            "message": "M0008",
+            "field": "kind",
+            "expected": "unclassified",
+            "observed": "cancelled_order"
+          }
+        ]
+      },
+      "explanations": {
+        "statements": 834,
+        "statements_by_group": {
+          "runs": 183,
+          "purchases": 53,
+          "late_risk": 78,
+          "risk_reasons": 84,
+          "changes": 436
+        },
+        "unsupported": 71,
+        "unsupported_by_group": {
+          "risk_reasons": 71
+        },
+        "examples": [
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect PCB-G."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CARTON-S, CONN-B, ENCL-M, IC-PWR, PCB-E, SOLDER-BAR, XFMR-S."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, CARTON-S, LABEL."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, CARTON-S, IC-PWR, LABEL."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, CONN-B, LABEL, SOLDER-BAR."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CARTON-L, ENCL-L, LABEL, PCB-H, SOLDER-BAR, XFMR-L."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, LABEL."
+          },
+          {
+            "day": 1,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, CARTON-S, ENCL-M, LABEL, SOLDER-BAR, SOLDER-PASTE."
+          },
+          {
+            "day": 2,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT."
+          },
+          {
+            "day": 2,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, CONN-B, ENCL-M, IC-PWR, PCB-E, RES-KIT, SOLDER-BAR, XFMR-S."
+          },
+          {
+            "day": 2,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, RES-KIT."
+          },
+          {
+            "day": 2,
+            "group": "risk_reasons",
+            "statement": "Projected firm shortages affect CAP-KIT, IC-PWR, RES-KIT."
+          }
+        ]
+      },
+      "model_replay": [
+        {
+          "day": 2,
+          "id": "M0001",
+          "excluded": false,
+          "input_tokens": 2193,
+          "output_tokens": 64
+        },
+        {
+          "day": 3,
+          "id": "M0002",
+          "excluded": false,
+          "input_tokens": 2197,
+          "output_tokens": 87
+        },
+        {
+          "day": 4,
+          "id": "M0003",
+          "excluded": false,
+          "input_tokens": 2190,
+          "output_tokens": 52
+        },
+        {
+          "day": 5,
+          "id": "M0004",
+          "excluded": false,
+          "input_tokens": 2194,
+          "output_tokens": 66
+        },
+        {
+          "day": 7,
+          "id": "M0005",
+          "excluded": false,
+          "input_tokens": 2186,
+          "output_tokens": 58
+        },
+        {
+          "day": 8,
+          "id": "M0006",
+          "excluded": false,
+          "input_tokens": 2201,
+          "output_tokens": 82
+        },
+        {
+          "day": 9,
+          "id": "M0007",
+          "excluded": false,
+          "input_tokens": 2195,
+          "output_tokens": 69
+        },
+        {
+          "day": 12,
+          "id": "M0008",
+          "excluded": false,
+          "input_tokens": 2191,
+          "output_tokens": 63
+        },
+        {
+          "day": 13,
+          "id": "M0009",
+          "excluded": false,
+          "input_tokens": 2193,
+          "output_tokens": 65
+        },
+        {
+          "day": 18,
+          "id": "M0010",
+          "excluded": false,
+          "input_tokens": 2192,
+          "output_tokens": 64
+        },
+        {
+          "day": 20,
+          "id": "M0011",
+          "excluded": true,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeated_message_cache_hits": 11,
+      "candidate_messages_per_first_pass": 11
+    }
+  },
+  "fixtures": {
+    "messages": 19,
+    "exact_messages": 19,
+    "kind_correct": 19,
+    "field_checks": 93,
+    "correct_fields": 93,
+    "unsupported_fields": 0,
+    "omissions": 0,
+    "errors": []
+  },
+  "token_cost": {
+    "model": "gpt-4o-mini",
+    "price_date": "2026-12-09",
+    "usd_per_million_tokens": {
+      "input": 0.15,
+      "cached_input": 0.075,
+      "output": 0.6
+    },
+    "myr_per_usd": 4.1616,
+    "fx_date": "2026-12-08",
+    "actual_provider_calls": 0,
+    "actual_input_tokens": 0,
+    "actual_output_tokens": 0,
+    "actual_cached_input_tokens": 0,
+    "actual_retries": 0,
+    "message_requests_replayed": 43,
+    "replay_input_tokens": 104703,
+    "replay_output_tokens": 3478,
+    "assumed_completed_retry_rate": 0.05,
+    "assumed_provider_cache_hit_tokens": 0,
+    "working_days_per_production_month": 22,
+    "typical_day": {
+      "input_tokens": 1465.84,
+      "output_tokens": 48.69,
+      "cached_input_tokens": 0,
+      "usd": 0.00024909,
+      "rm": 0.00103662
+    },
+    "typical_run_25_days": {
+      "input_tokens": 36646.05,
+      "output_tokens": 1217.3,
+      "cached_input_tokens": 0,
+      "usd": 0.00622729,
+      "rm": 0.02591548
+    },
+    "production_month": {
+      "input_tokens": 32248.52,
+      "output_tokens": 1071.22,
+      "cached_input_tokens": 0,
+      "usd": 0.00548001,
+      "rm": 0.02280562
+    },
+    "production_month_if_half_input_cached": {
+      "input_tokens": 32248.52,
+      "output_tokens": 1071.22,
+      "cached_input_tokens": 16124.26,
+      "usd": 0.00427069,
+      "rm": 0.01777292
+    },
+    "production_month_at_10_messages_per_day": {
+      "input_tokens": 562474.26,
+      "output_tokens": 18684.14,
+      "cached_input_tokens": 0,
+      "usd": 0.09558162,
+      "rm": 0.39777248
+    }
+  }
+}

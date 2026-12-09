@@ -1,0 +1,634 @@
+{
+  "cases": {
+    "practice1": {
+      "baseline": {
+        "cost": {
+          "expedite": 0.0,
+          "holding": 1619.2,
+          "late_penalty": 59050.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 81,
+          "on_time": 21,
+          "on_time_pct": 32.8,
+          "open_orders": 23,
+          "orders_done": 41,
+          "orders_total": 64,
+          "shortage_events": 18,
+          "shortage_units": 2711
+        },
+        "scenario": "practice1",
+        "total_cost": 60669.2
+      },
+      "planner": {
+        "cost": {
+          "expedite": 6510.0,
+          "holding": 2077.32,
+          "late_penalty": 37000.0,
+          "obsolete": 0,
+          "overtime": 450.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 50,
+          "on_time": 34,
+          "on_time_pct": 53.1,
+          "open_orders": 15,
+          "orders_done": 49,
+          "orders_total": 64,
+          "shortage_events": 0,
+          "shortage_units": 0
+        },
+        "scenario": "practice1",
+        "total_cost": 46037.32
+      },
+      "parsing": {
+        "messages": 14,
+        "exact_messages": 14,
+        "kind_correct": 14,
+        "field_checks": 78,
+        "correct_fields": 78,
+        "unsupported_fields": 0,
+        "omissions": 0,
+        "errors": []
+      },
+      "explanations": {
+        "statements": 2277,
+        "statements_by_group": {
+          "runs": 351,
+          "purchases": 94,
+          "late_risk": 427,
+          "risk_reasons": 448,
+          "changes": 954,
+          "overtime": 3
+        },
+        "unsupported": 0,
+        "unsupported_by_group": {},
+        "examples": []
+      },
+      "model_replay": [
+        {
+          "day": 5,
+          "id": "M0001",
+          "excluded": false,
+          "input_tokens": 2520,
+          "output_tokens": 92
+        },
+        {
+          "day": 6,
+          "id": "M0002",
+          "excluded": false,
+          "input_tokens": 2512,
+          "output_tokens": 85
+        },
+        {
+          "day": 6,
+          "id": "M0003",
+          "excluded": false,
+          "input_tokens": 2500,
+          "output_tokens": 73
+        },
+        {
+          "day": 6,
+          "id": "M0004",
+          "excluded": false,
+          "input_tokens": 2509,
+          "output_tokens": 100
+        },
+        {
+          "day": 7,
+          "id": "M0005",
+          "excluded": false,
+          "input_tokens": 2522,
+          "output_tokens": 95
+        },
+        {
+          "day": 8,
+          "id": "M0006",
+          "excluded": false,
+          "input_tokens": 2531,
+          "output_tokens": 111
+        },
+        {
+          "day": 8,
+          "id": "M0007",
+          "excluded": false,
+          "input_tokens": 2506,
+          "output_tokens": 81
+        },
+        {
+          "day": 9,
+          "id": "M0008",
+          "excluded": false,
+          "input_tokens": 2496,
+          "output_tokens": 67
+        },
+        {
+          "day": 10,
+          "id": "M0009",
+          "excluded": false,
+          "input_tokens": 2513,
+          "output_tokens": 87
+        },
+        {
+          "day": 10,
+          "id": "M0010",
+          "excluded": false,
+          "input_tokens": 2500,
+          "output_tokens": 65
+        },
+        {
+          "day": 12,
+          "id": "M0011",
+          "excluded": false,
+          "input_tokens": 2504,
+          "output_tokens": 95
+        },
+        {
+          "day": 13,
+          "id": "M0012",
+          "excluded": false,
+          "input_tokens": 2503,
+          "output_tokens": 75
+        },
+        {
+          "day": 15,
+          "id": "M0013",
+          "excluded": false,
+          "input_tokens": 2499,
+          "output_tokens": 92
+        },
+        {
+          "day": 17,
+          "id": "M0014",
+          "excluded": false,
+          "input_tokens": 2513,
+          "output_tokens": 86
+        }
+      ],
+      "repeated_message_cache_hits": 14
+    },
+    "practice2": {
+      "baseline": {
+        "cost": {
+          "expedite": 0.0,
+          "holding": 1059.82,
+          "late_penalty": 62250.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 37,
+          "on_time": 38,
+          "on_time_pct": 61.3,
+          "open_orders": 14,
+          "orders_done": 48,
+          "orders_total": 62,
+          "shortage_events": 2,
+          "shortage_units": 153
+        },
+        "scenario": "practice2",
+        "total_cost": 63309.82
+      },
+      "planner": {
+        "cost": {
+          "expedite": 16240.0,
+          "holding": 1651.62,
+          "late_penalty": 32400.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 33,
+          "on_time": 38,
+          "on_time_pct": 61.3,
+          "open_orders": 16,
+          "orders_done": 46,
+          "orders_total": 62,
+          "shortage_events": 0,
+          "shortage_units": 0
+        },
+        "scenario": "practice2",
+        "total_cost": 50291.62
+      },
+      "parsing": {
+        "messages": 19,
+        "exact_messages": 19,
+        "kind_correct": 19,
+        "field_checks": 108,
+        "correct_fields": 108,
+        "unsupported_fields": 0,
+        "omissions": 0,
+        "errors": []
+      },
+      "explanations": {
+        "statements": 1891,
+        "statements_by_group": {
+          "runs": 357,
+          "purchases": 89,
+          "late_risk": 300,
+          "risk_reasons": 318,
+          "changes": 827
+        },
+        "unsupported": 0,
+        "unsupported_by_group": {},
+        "examples": []
+      },
+      "model_replay": [
+        {
+          "day": 5,
+          "id": "M0001",
+          "excluded": false,
+          "input_tokens": 2520,
+          "output_tokens": 92
+        },
+        {
+          "day": 6,
+          "id": "M0002",
+          "excluded": false,
+          "input_tokens": 2509,
+          "output_tokens": 100
+        },
+        {
+          "day": 8,
+          "id": "M0003",
+          "excluded": false,
+          "input_tokens": 2531,
+          "output_tokens": 111
+        },
+        {
+          "day": 8,
+          "id": "M0004",
+          "excluded": false,
+          "input_tokens": 2506,
+          "output_tokens": 81
+        },
+        {
+          "day": 9,
+          "id": "M0005",
+          "excluded": false,
+          "input_tokens": 2499,
+          "output_tokens": 72
+        },
+        {
+          "day": 9,
+          "id": "M0006",
+          "excluded": false,
+          "input_tokens": 2496,
+          "output_tokens": 67
+        },
+        {
+          "day": 10,
+          "id": "M0007",
+          "excluded": false,
+          "input_tokens": 2522,
+          "output_tokens": 95
+        },
+        {
+          "day": 10,
+          "id": "M0008",
+          "excluded": false,
+          "input_tokens": 2513,
+          "output_tokens": 87
+        },
+        {
+          "day": 10,
+          "id": "M0009",
+          "excluded": false,
+          "input_tokens": 2500,
+          "output_tokens": 65
+        },
+        {
+          "day": 11,
+          "id": "M0010",
+          "excluded": false,
+          "input_tokens": 2522,
+          "output_tokens": 95
+        },
+        {
+          "day": 12,
+          "id": "M0011",
+          "excluded": false,
+          "input_tokens": 2504,
+          "output_tokens": 95
+        },
+        {
+          "day": 13,
+          "id": "M0012",
+          "excluded": false,
+          "input_tokens": 2521,
+          "output_tokens": 94
+        },
+        {
+          "day": 13,
+          "id": "M0013",
+          "excluded": false,
+          "input_tokens": 2503,
+          "output_tokens": 75
+        },
+        {
+          "day": 14,
+          "id": "M0014",
+          "excluded": false,
+          "input_tokens": 2509,
+          "output_tokens": 82
+        },
+        {
+          "day": 15,
+          "id": "M0015",
+          "excluded": false,
+          "input_tokens": 2499,
+          "output_tokens": 92
+        },
+        {
+          "day": 15,
+          "id": "M0016",
+          "excluded": false,
+          "input_tokens": 2506,
+          "output_tokens": 83
+        },
+        {
+          "day": 16,
+          "id": "M0017",
+          "excluded": false,
+          "input_tokens": 2498,
+          "output_tokens": 72
+        },
+        {
+          "day": 18,
+          "id": "M0018",
+          "excluded": false,
+          "input_tokens": 2494,
+          "output_tokens": 66
+        },
+        {
+          "day": 19,
+          "id": "M0019",
+          "excluded": false,
+          "input_tokens": 2491,
+          "output_tokens": 80
+        }
+      ],
+      "repeated_message_cache_hits": 19
+    },
+    "evaluation-custom": {
+      "baseline": {
+        "cost": {
+          "expedite": 0.0,
+          "holding": 505.74,
+          "late_penalty": 17730.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 0.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 5,
+          "on_time": 8,
+          "on_time_pct": 61.5,
+          "open_orders": 2,
+          "orders_done": 11,
+          "orders_total": 13,
+          "shortage_events": 18,
+          "shortage_units": 4224
+        },
+        "scenario": "evaluation-custom",
+        "total_cost": 18235.74
+      },
+      "planner": {
+        "cost": {
+          "expedite": 4799.0,
+          "holding": 2257.73,
+          "late_penalty": 3300.0,
+          "obsolete": 0,
+          "overtime": 0.0,
+          "waste": 6820.0
+        },
+        "day": 26,
+        "kpi": {
+          "idle_minutes_lost": 0,
+          "late_days": 5,
+          "on_time": 10,
+          "on_time_pct": 83.3,
+          "open_orders": 0,
+          "orders_done": 12,
+          "orders_total": 13,
+          "shortage_events": 0,
+          "shortage_units": 0
+        },
+        "scenario": "evaluation-custom",
+        "total_cost": 17176.73
+      },
+      "parsing": {
+        "messages": 11,
+        "exact_messages": 11,
+        "kind_correct": 11,
+        "field_checks": 47,
+        "correct_fields": 47,
+        "unsupported_fields": 0,
+        "omissions": 0,
+        "errors": []
+      },
+      "explanations": {
+        "statements": 823,
+        "statements_by_group": {
+          "runs": 183,
+          "purchases": 53,
+          "late_risk": 79,
+          "risk_reasons": 85,
+          "changes": 423
+        },
+        "unsupported": 0,
+        "unsupported_by_group": {},
+        "examples": []
+      },
+      "model_replay": [
+        {
+          "day": 2,
+          "id": "M0001",
+          "excluded": false,
+          "input_tokens": 2192,
+          "output_tokens": 63
+        },
+        {
+          "day": 3,
+          "id": "M0002",
+          "excluded": false,
+          "input_tokens": 2197,
+          "output_tokens": 85
+        },
+        {
+          "day": 4,
+          "id": "M0003",
+          "excluded": false,
+          "input_tokens": 2190,
+          "output_tokens": 52
+        },
+        {
+          "day": 5,
+          "id": "M0004",
+          "excluded": false,
+          "input_tokens": 2194,
+          "output_tokens": 66
+        },
+        {
+          "day": 7,
+          "id": "M0005",
+          "excluded": false,
+          "input_tokens": 2186,
+          "output_tokens": 58
+        },
+        {
+          "day": 8,
+          "id": "M0006",
+          "excluded": false,
+          "input_tokens": 2201,
+          "output_tokens": 82
+        },
+        {
+          "day": 9,
+          "id": "M0007",
+          "excluded": false,
+          "input_tokens": 2194,
+          "output_tokens": 68
+        },
+        {
+          "day": 12,
+          "id": "M0008",
+          "excluded": false,
+          "input_tokens": 2191,
+          "output_tokens": 4
+        },
+        {
+          "day": 13,
+          "id": "M0009",
+          "excluded": false,
+          "input_tokens": 2193,
+          "output_tokens": 65
+        },
+        {
+          "day": 18,
+          "id": "M0010",
+          "excluded": false,
+          "input_tokens": 2192,
+          "output_tokens": 64
+        },
+        {
+          "day": 20,
+          "id": "M0011",
+          "excluded": true,
+          "input_tokens": 0,
+          "output_tokens": 0
+        }
+      ],
+      "repeated_message_cache_hits": 11
+    }
+  },
+  "fixtures": {
+    "messages": 22,
+    "exact_messages": 22,
+    "kind_correct": 22,
+    "field_checks": 104,
+    "correct_fields": 104,
+    "unsupported_fields": 0,
+    "omissions": 0,
+    "errors": []
+  },
+  "token_cost": {
+    "model": "gpt-4o-mini",
+    "price_date": "2026-12-09",
+    "usd_per_million_tokens": {
+      "input": 0.15,
+      "cached_input": 0.075,
+      "output": 0.6
+    },
+    "myr_per_usd": 4.1616,
+    "fx_date": "2026-12-08",
+    "pricing_source": "https://developers.openai.com/api/docs/models/gpt-4o-mini",
+    "fx_source": "https://financialmarkets.bnm.gov.my/data-download-exchange-rates",
+    "actual_provider_calls": 0,
+    "actual_input_tokens": 0,
+    "actual_output_tokens": 0,
+    "actual_cached_input_tokens": 0,
+    "actual_retries": 0,
+    "message_requests_replayed": 43,
+    "replay_input_tokens": 104701,
+    "replay_output_tokens": 3415,
+    "token_method": "Local o200k_base on instructions, JSON input and schema plus 24 framing tokens; output estimated from compact rule-generated response JSON.",
+    "assumed_completed_retry_rate": 0.05,
+    "assumed_provider_cache_hit_tokens": 0,
+    "working_days_per_production_month": 22,
+    "typical_day": {
+      "input_tokens": 1465.81,
+      "output_tokens": 47.81,
+      "cached_input_tokens": 0,
+      "usd": 0.00024856,
+      "rm": 0.0010344
+    },
+    "typical_run_25_days": {
+      "input_tokens": 36645.35,
+      "output_tokens": 1195.25,
+      "cached_input_tokens": 0,
+      "usd": 0.00621395,
+      "rm": 0.02585998
+    },
+    "by_case_25_days": {
+      "practice1": {
+        "input_tokens": 36884.4,
+        "output_tokens": 1264.2,
+        "cached_input_tokens": 0,
+        "usd": 0.00629118,
+        "rm": 0.02618137
+      },
+      "practice2": {
+        "input_tokens": 50025.15,
+        "output_tokens": 1684.2,
+        "cached_input_tokens": 0,
+        "usd": 0.00851429,
+        "rm": 0.03543308
+      },
+      "evaluation-custom": {
+        "input_tokens": 23026.5,
+        "output_tokens": 637.35,
+        "cached_input_tokens": 0,
+        "usd": 0.00383638,
+        "rm": 0.0159655
+      }
+    },
+    "production_month": {
+      "input_tokens": 32247.91,
+      "output_tokens": 1051.82,
+      "cached_input_tokens": 0,
+      "usd": 0.00546828,
+      "rm": 0.02275679
+    },
+    "production_month_if_half_input_cached": {
+      "input_tokens": 32247.91,
+      "output_tokens": 1051.82,
+      "cached_input_tokens": 16123.95,
+      "usd": 0.00425898,
+      "rm": 0.01772418
+    },
+    "production_month_at_10_messages_per_day": {
+      "input_tokens": 562463.51,
+      "output_tokens": 18345.7,
+      "cached_input_tokens": 0,
+      "usd": 0.09537695,
+      "rm": 0.3969207
+    }
+  }
+}

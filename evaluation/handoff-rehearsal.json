@@ -1,0 +1,1154 @@
+{
+  "status": "practice_rehearsal_completed",
+  "scenario": "practice1",
+  "unseen_run": "not_performed_by_this_rehearsal",
+  "mode": "manual",
+  "practice_controls": {
+    "/clock": 403,
+    "/clock/skip": 403,
+    "/inject": 403,
+    "/reset": 403
+  },
+  "approval_actor": "automated practice approver",
+  "steps": [
+    {
+      "day": 1,
+      "revision": "24507648adf84eb6b72f82b088f49f9c",
+      "briefing_orders": 22,
+      "messages": [],
+      "runs": 34,
+      "purchase_lines": 32,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 2,
+      "revision": "a41c42a312a0404484623bb6dc01a547",
+      "briefing_orders": 23,
+      "messages": [],
+      "runs": 13,
+      "purchase_lines": 2,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 3,
+      "revision": "86aa572562224091b95175f64f6f0fbd",
+      "briefing_orders": 24,
+      "messages": [],
+      "runs": 10,
+      "purchase_lines": 2,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 4,
+      "revision": "993e8be49d024a889f344263fc237335",
+      "briefing_orders": 25,
+      "messages": [],
+      "runs": 28,
+      "purchase_lines": 3,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 5,
+      "revision": "938696eec6d94968acc4949b9d27e081",
+      "briefing_orders": 21,
+      "messages": [
+        "M0001"
+      ],
+      "runs": 21,
+      "purchase_lines": 5,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 6,
+      "revision": "8ec0042cfbaa4be88f12874a8a0a9cc4",
+      "briefing_orders": 20,
+      "messages": [
+        "M0002",
+        "M0003",
+        "M0004"
+      ],
+      "runs": 9,
+      "purchase_lines": 11,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 7,
+      "revision": "784ba4e1c8e54c8299b5ed6d631d77ba",
+      "briefing_orders": 23,
+      "messages": [
+        "M0005"
+      ],
+      "runs": 7,
+      "purchase_lines": 3,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 8,
+      "revision": "d1dd185e722a4393a2ec13eac8841bb4",
+      "briefing_orders": 25,
+      "messages": [
+        "M0006",
+        "M0007"
+      ],
+      "runs": 15,
+      "purchase_lines": 1,
+      "overtime_minutes": 97,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 9,
+      "revision": "202d86144bc04f32956c692ff3c321ab",
+      "briefing_orders": 26,
+      "messages": [
+        "M0008"
+      ],
+      "runs": 29,
+      "purchase_lines": 6,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 10,
+      "revision": "901bee4871b94cf2907e13207df1ec2f",
+      "briefing_orders": 26,
+      "messages": [
+        "M0009",
+        "M0010"
+      ],
+      "runs": 25,
+      "purchase_lines": 2,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 11,
+      "revision": "5cab2feff40b41a7939251827cfa42fb",
+      "briefing_orders": 26,
+      "messages": [],
+      "runs": 22,
+      "purchase_lines": 1,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 12,
+      "revision": "89c8366778e64b83b51a02646f645d39",
+      "briefing_orders": 24,
+      "messages": [
+        "M0011"
+      ],
+      "runs": 16,
+      "purchase_lines": 0,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 13,
+      "revision": "1b6f4b3ecb1147b0845e0d3cb0ee0cf3",
+      "briefing_orders": 22,
+      "messages": [
+        "M0012"
+      ],
+      "runs": 23,
+      "purchase_lines": 5,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 14,
+      "revision": "55419e014c50427d912b3bc531a8ef05",
+      "briefing_orders": 20,
+      "messages": [],
+      "runs": 12,
+      "purchase_lines": 2,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 15,
+      "revision": "d6f7777764714385929de6423512ff78",
+      "briefing_orders": 20,
+      "messages": [
+        "M0013"
+      ],
+      "runs": 6,
+      "purchase_lines": 0,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 16,
+      "revision": "947a5a9ad5ef4c608712166e99d7ae29",
+      "briefing_orders": 22,
+      "messages": [],
+      "runs": 10,
+      "purchase_lines": 0,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 17,
+      "revision": "713eb7a25d2e42808c8d0fcdffebe2b7",
+      "briefing_orders": 23,
+      "messages": [
+        "M0014"
+      ],
+      "runs": 3,
+      "purchase_lines": 10,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 18,
+      "revision": "0fa512b28cb54c708b76b41a8ced44b2",
+      "briefing_orders": 23,
+      "messages": [],
+      "runs": 0,
+      "purchase_lines": 0,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 19,
+      "revision": "ace6031f660a44269d20aceab937229b",
+      "briefing_orders": 25,
+      "messages": [],
+      "runs": 2,
+      "purchase_lines": 1,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 20,
+      "revision": "167b510658bf401f8d9b6e956ed414c4",
+      "briefing_orders": 27,
+      "messages": [],
+      "runs": 7,
+      "purchase_lines": 8,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 21,
+      "revision": "203f8340b45c4cf9ab0a768f6f929c08",
+      "briefing_orders": 26,
+      "messages": [],
+      "runs": 12,
+      "purchase_lines": 0,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 22,
+      "revision": "4f6b519cc006421eb2646c2c0081ea58",
+      "briefing_orders": 24,
+      "messages": [],
+      "runs": 12,
+      "purchase_lines": 0,
+      "overtime_minutes": 53,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 23,
+      "revision": "c7e2908031684facb59ca642922c3453",
+      "briefing_orders": 21,
+      "messages": [],
+      "runs": 20,
+      "purchase_lines": 0,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 24,
+      "revision": "464f521df2f34b888f63eb9410679586",
+      "briefing_orders": 18,
+      "messages": [],
+      "runs": 7,
+      "purchase_lines": 0,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    },
+    {
+      "day": 25,
+      "revision": "abee9204535546879ed3d357dd1d19da",
+      "briefing_orders": 18,
+      "messages": [],
+      "runs": 8,
+      "purchase_lines": 0,
+      "overtime_minutes": 0,
+      "simulator_outcome": "executed"
+    }
+  ],
+  "day_1_draft": {
+    "day": 1,
+    "revision": "24507648adf84eb6b72f82b088f49f9c",
+    "briefing_orders": 22,
+    "messages": [],
+    "runs": 34,
+    "purchase_lines": 32,
+    "overtime_minutes": 0,
+    "plan": {
+      "day": 1,
+      "overtime": {},
+      "purchases": [
+        {
+          "expedite": false,
+          "material": "CABLE-A",
+          "qty": 2000,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "CAP-KIT",
+          "qty": 8700,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "CARTON-S",
+          "qty": 7000,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "CONN-A",
+          "qty": 5500,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "CONN-B",
+          "qty": 3600,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": true,
+          "material": "CONN-B",
+          "qty": 200,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "DISPLAY",
+          "qty": 1000,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "ENCL-L",
+          "qty": 1000,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "ENCL-M",
+          "qty": 4700,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "ENCL-S",
+          "qty": 3500,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "HEATSINK",
+          "qty": 3200,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "IC-MCU1",
+          "qty": 4900,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "IC-MCU2",
+          "qty": 4800,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "IC-PWR",
+          "qty": 2900,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "IC-SENS",
+          "qty": 1800,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "IC-WIFI",
+          "qty": 3500,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "LABEL",
+          "qty": 11600,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-A",
+          "qty": 1000,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-B",
+          "qty": 1800,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-C",
+          "qty": 1000,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-D",
+          "qty": 2600,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-E",
+          "qty": 1300,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-F",
+          "qty": 500,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-G",
+          "qty": 500,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-H",
+          "qty": 1000,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-I",
+          "qty": 1000,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-J",
+          "qty": 1500,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "RELAY-12V",
+          "qty": 1700,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "RES-KIT",
+          "qty": 9300,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "SOLDER-BAR",
+          "qty": 100,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "XFMR-L",
+          "qty": 800,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "XFMR-S",
+          "qty": 1200,
+          "supplier": "KLTRADE"
+        }
+      ],
+      "runs": [
+        {
+          "order": "O0017",
+          "qty": 238,
+          "station": "S1"
+        },
+        {
+          "order": "O0006",
+          "qty": 187,
+          "station": "S1"
+        },
+        {
+          "order": "O0018",
+          "qty": 106,
+          "station": "S1"
+        },
+        {
+          "order": "O0012",
+          "qty": 19,
+          "station": "S1"
+        },
+        {
+          "order": "O0017",
+          "qty": 237,
+          "station": "S2"
+        },
+        {
+          "order": "O0006",
+          "qty": 186,
+          "station": "S2"
+        },
+        {
+          "order": "O0018",
+          "qty": 105,
+          "station": "S2"
+        },
+        {
+          "order": "O0012",
+          "qty": 19,
+          "station": "S2"
+        },
+        {
+          "order": "O0017",
+          "qty": 236,
+          "station": "S3"
+        },
+        {
+          "order": "O0001",
+          "qty": 165,
+          "station": "S3"
+        },
+        {
+          "order": "O0005",
+          "qty": 27,
+          "station": "S3"
+        },
+        {
+          "order": "O0012",
+          "qty": 19,
+          "station": "S3"
+        },
+        {
+          "order": "O0002",
+          "qty": 181,
+          "station": "S3"
+        },
+        {
+          "order": "O0017",
+          "qty": 235,
+          "station": "S4"
+        },
+        {
+          "order": "O0001",
+          "qty": 164,
+          "station": "S4"
+        },
+        {
+          "order": "O0005",
+          "qty": 27,
+          "station": "S4"
+        },
+        {
+          "order": "O0012",
+          "qty": 19,
+          "station": "S4"
+        },
+        {
+          "order": "O0009",
+          "qty": 235,
+          "station": "S4"
+        },
+        {
+          "order": "O0002",
+          "qty": 137,
+          "station": "S4"
+        },
+        {
+          "order": "O0017",
+          "qty": 234,
+          "station": "S5"
+        },
+        {
+          "order": "O0001",
+          "qty": 163,
+          "station": "S5"
+        },
+        {
+          "order": "O0018",
+          "qty": 104,
+          "station": "S5"
+        },
+        {
+          "order": "O0005",
+          "qty": 27,
+          "station": "S5"
+        },
+        {
+          "order": "O0012",
+          "qty": 19,
+          "station": "S5"
+        },
+        {
+          "order": "O0009",
+          "qty": 234,
+          "station": "S5"
+        },
+        {
+          "order": "O0010",
+          "qty": 157,
+          "station": "S5"
+        },
+        {
+          "order": "O0002",
+          "qty": 8,
+          "station": "S5"
+        },
+        {
+          "order": "O0017",
+          "qty": 232,
+          "station": "S6"
+        },
+        {
+          "order": "O0001",
+          "qty": 161,
+          "station": "S6"
+        },
+        {
+          "order": "O0005",
+          "qty": 27,
+          "station": "S6"
+        },
+        {
+          "order": "O0012",
+          "qty": 19,
+          "station": "S6"
+        },
+        {
+          "order": "O0009",
+          "qty": 232,
+          "station": "S6"
+        },
+        {
+          "order": "O0010",
+          "qty": 155,
+          "station": "S6"
+        },
+        {
+          "order": "O0002",
+          "qty": 8,
+          "station": "S6"
+        }
+      ]
+    }
+  },
+  "day_5_draft": {
+    "day": 5,
+    "revision": "938696eec6d94968acc4949b9d27e081",
+    "briefing_orders": 21,
+    "messages": [
+      "M0001"
+    ],
+    "runs": 21,
+    "purchase_lines": 5,
+    "overtime_minutes": 0,
+    "plan": {
+      "day": 5,
+      "overtime": {},
+      "purchases": [
+        {
+          "expedite": false,
+          "material": "CABLE-A",
+          "qty": 200,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "ENCL-L",
+          "qty": 100,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-A",
+          "qty": 1000,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-H",
+          "qty": 400,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-J",
+          "qty": 700,
+          "supplier": "KLTRADE"
+        }
+      ],
+      "runs": [
+        {
+          "order": "O0003",
+          "qty": 133,
+          "station": "S1"
+        },
+        {
+          "order": "O0007",
+          "qty": 134,
+          "station": "S1"
+        },
+        {
+          "order": "O0012",
+          "qty": 449,
+          "station": "S1"
+        },
+        {
+          "order": "O0019",
+          "qty": 20,
+          "station": "S1"
+        },
+        {
+          "order": "O0016",
+          "qty": 84,
+          "station": "S2"
+        },
+        {
+          "order": "O0003",
+          "qty": 132,
+          "station": "S2"
+        },
+        {
+          "order": "O0007",
+          "qty": 133,
+          "station": "S2"
+        },
+        {
+          "order": "O0012",
+          "qty": 331,
+          "station": "S2"
+        },
+        {
+          "order": "O0016",
+          "qty": 85,
+          "station": "S3"
+        },
+        {
+          "order": "O0012",
+          "qty": 329,
+          "station": "S3"
+        },
+        {
+          "order": "O0016",
+          "qty": 86,
+          "station": "S4"
+        },
+        {
+          "order": "O0012",
+          "qty": 327,
+          "station": "S4"
+        },
+        {
+          "order": "O0016",
+          "qty": 89,
+          "station": "S5"
+        },
+        {
+          "order": "O0003",
+          "qty": 131,
+          "station": "S5"
+        },
+        {
+          "order": "O0007",
+          "qty": 132,
+          "station": "S5"
+        },
+        {
+          "order": "O0012",
+          "qty": 325,
+          "station": "S5"
+        },
+        {
+          "order": "O0025",
+          "qty": 105,
+          "station": "S5"
+        },
+        {
+          "order": "O0016",
+          "qty": 89,
+          "station": "S6"
+        },
+        {
+          "order": "O0007",
+          "qty": 131,
+          "station": "S6"
+        },
+        {
+          "order": "O0012",
+          "qty": 322,
+          "station": "S6"
+        },
+        {
+          "order": "O0025",
+          "qty": 105,
+          "station": "S6"
+        }
+      ]
+    }
+  },
+  "day_6_draft": {
+    "day": 6,
+    "revision": "8ec0042cfbaa4be88f12874a8a0a9cc4",
+    "briefing_orders": 20,
+    "messages": [
+      "M0002",
+      "M0003",
+      "M0004"
+    ],
+    "runs": 9,
+    "purchase_lines": 11,
+    "overtime_minutes": 0,
+    "plan": {
+      "day": 6,
+      "overtime": {},
+      "purchases": [
+        {
+          "expedite": true,
+          "material": "CABLE-A",
+          "qty": 400,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": true,
+          "material": "CARTON-L",
+          "qty": 600,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "CONN-A",
+          "qty": 1200,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": true,
+          "material": "CONN-A",
+          "qty": 600,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "ENCL-L",
+          "qty": 100,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": true,
+          "material": "ENCL-L",
+          "qty": 500,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "PCB-G",
+          "qty": 200,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": true,
+          "material": "PCB-H",
+          "qty": 100,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": true,
+          "material": "PCB-H",
+          "qty": 500,
+          "supplier": "PACIFIC-ASIA"
+        },
+        {
+          "expedite": false,
+          "material": "RELAY-12V",
+          "qty": 700,
+          "supplier": "KLTRADE"
+        },
+        {
+          "expedite": false,
+          "material": "XFMR-L",
+          "qty": 1000,
+          "supplier": "PACIFIC-ASIA"
+        }
+      ],
+      "runs": [
+        {
+          "order": "O0019",
+          "qty": 444,
+          "station": "S1"
+        },
+        {
+          "order": "O0011",
+          "qty": 337,
+          "station": "S1"
+        },
+        {
+          "order": "O0015",
+          "qty": 257,
+          "station": "S1"
+        },
+        {
+          "order": "O0012",
+          "qty": 2,
+          "station": "S3"
+        },
+        {
+          "order": "O0012",
+          "qty": 4,
+          "station": "S4"
+        },
+        {
+          "order": "O0012",
+          "qty": 7,
+          "station": "S5"
+        },
+        {
+          "order": "O0025",
+          "qty": 1,
+          "station": "S5"
+        },
+        {
+          "order": "O0012",
+          "qty": 9,
+          "station": "S6"
+        },
+        {
+          "order": "O0025",
+          "qty": 2,
+          "station": "S6"
+        }
+      ]
+    }
+  },
+  "change_and_replan": {
+    "before_day": 5,
+    "after_day": 6,
+    "station": {
+      "briefing_status": "down",
+      "name": "Reflow and AOI",
+      "nominal": 480,
+      "overtime": 0,
+      "projections": [
+        {
+          "basis": "dry_run",
+          "day": 6,
+          "minutes": 0
+        },
+        {
+          "basis": "notice",
+          "day": 7,
+          "minutes": 0
+        },
+        {
+          "basis": "nominal",
+          "day": 8,
+          "minutes": 480
+        },
+        {
+          "basis": "nominal",
+          "day": 9,
+          "minutes": 480
+        },
+        {
+          "basis": "nominal",
+          "day": 10,
+          "minutes": 480
+        },
+        {
+          "basis": "nominal",
+          "day": 11,
+          "minutes": 480
+        }
+      ],
+      "remaining": 0,
+      "return_day": 8,
+      "station": "S2",
+      "status": "down",
+      "total": 0,
+      "used": 0
+    },
+    "sources": [
+      {
+        "channel": "WhatsApp",
+        "day": 6,
+        "from_": "Sales desk",
+        "id": "M0002",
+        "text": "Sales: Orion Appliance Sdn Bhd very angry, line down. 590 PS510 must ship Day 8 (Wed 16 Dec). O0062 created, priority HIGH."
+      },
+      {
+        "channel": "Email",
+        "day": 6,
+        "from_": "Sales desk",
+        "id": "M0003",
+        "text": "Teguh Power Systems reduce O0008 (SM900) from 470 to 280 pcs. Same due date."
+      },
+      {
+        "channel": "MES alert",
+        "day": 6,
+        "from_": "Maintenance",
+        "id": "M0004",
+        "text": "S2 reflow oven: heater zone 3 fault overnight. Technician thinks about 2 days, waiting for spare part from supplier. Will update. Oven is DOWN."
+      }
+    ],
+    "station_diff": [
+      {
+        "after": 0,
+        "before": 132,
+        "item": "O0003 · S2",
+        "kind": "Run",
+        "unit": "units"
+      },
+      {
+        "after": 0,
+        "before": 133,
+        "item": "O0007 · S2",
+        "kind": "Run",
+        "unit": "units"
+      },
+      {
+        "after": 0,
+        "before": 331,
+        "item": "O0012 · S2",
+        "kind": "Run",
+        "unit": "units"
+      },
+      {
+        "after": 0,
+        "before": 84,
+        "item": "O0016 · S2",
+        "kind": "Run",
+        "unit": "units"
+      }
+    ],
+    "reasons": [
+      "The dry run confirmed receipt of PO9001 at the start of the day.",
+      "The dry run confirmed receipt of PO9007 at the start of the day.",
+      "The dry run confirmed receipt of PO9010 at the start of the day.",
+      "The order book shows O0062 at 590 units due Day 8 (M0002).",
+      "The order book shows O0008 at 280 units due Day 10 (M0003).",
+      "The S2 outage begins Day 6 and is reported through Day 7 (M0004).",
+      "O0003 at S1 changed from 133 units to 0 units since the prior draft.",
+      "O0003 at S2 changed from 132 units to 0 units since the prior draft.",
+      "O0003 at S5 changed from 131 units to 0 units since the prior draft.",
+      "O0007 at S1 changed from 134 units to 0 units since the prior draft.",
+      "O0007 at S2 changed from 133 units to 0 units since the prior draft.",
+      "O0007 at S5 changed from 132 units to 0 units since the prior draft.",
+      "O0007 at S6 changed from 131 units to 0 units since the prior draft.",
+      "O0011 at S1 changed from 0 units to 337 units since the prior draft.",
+      "O0012 at S1 changed from 449 units to 0 units since the prior draft.",
+      "O0012 at S2 changed from 331 units to 0 units since the prior draft.",
+      "O0012 at S3 changed from 329 units to 2 units since the prior draft.",
+      "O0012 at S4 changed from 327 units to 4 units since the prior draft.",
+      "O0012 at S5 changed from 325 units to 7 units since the prior draft.",
+      "O0012 at S6 changed from 322 units to 9 units since the prior draft.",
+      "O0015 at S1 changed from 0 units to 257 units since the prior draft.",
+      "O0016 at S2 changed from 84 units to 0 units since the prior draft.",
+      "O0016 at S3 changed from 85 units to 0 units since the prior draft.",
+      "O0016 at S4 changed from 86 units to 0 units since the prior draft.",
+      "O0016 at S5 changed from 89 units to 0 units since the prior draft.",
+      "O0016 at S6 changed from 89 units to 0 units since the prior draft.",
+      "O0019 at S1 changed from 20 units to 444 units since the prior draft.",
+      "O0025 at S5 changed from 105 units to 1 units since the prior draft.",
+      "O0025 at S6 changed from 105 units to 2 units since the prior draft.",
+      "The standard purchase of CABLE-A from KLTRADE changed from 200 to 0 units.",
+      "The expedited purchase of CABLE-A from KLTRADE changed from 0 to 400 units.",
+      "The expedited purchase of CARTON-L from KLTRADE changed from 0 to 600 units.",
+      "The standard purchase of CONN-A from KLTRADE changed from 0 to 1200 units.",
+      "The expedited purchase of CONN-A from KLTRADE changed from 0 to 600 units.",
+      "The expedited purchase of ENCL-L from KLTRADE changed from 0 to 500 units.",
+      "The standard purchase of PCB-A from PACIFIC-ASIA changed from 1000 to 0 units.",
+      "The standard purchase of PCB-G from KLTRADE changed from 0 to 200 units.",
+      "The standard purchase of PCB-H from KLTRADE changed from 400 to 0 units.",
+      "The expedited purchase of PCB-H from KLTRADE changed from 0 to 100 units.",
+      "The expedited purchase of PCB-H from PACIFIC-ASIA changed from 0 to 500 units.",
+      "The standard purchase of PCB-J from KLTRADE changed from 700 to 0 units.",
+      "The standard purchase of RELAY-12V from KLTRADE changed from 0 to 700 units.",
+      "The standard purchase of XFMR-L from PACIFIC-ASIA changed from 0 to 1000 units."
+    ],
+    "reviewed_flags": [
+      "Approve RM 5,364.00 in expedite premium. It exceeds the RM 500.00 review threshold.",
+      "Approve RM 30,936.00 in landed purchase cost. It exceeds the RM 10,000.00 review threshold."
+    ],
+    "late_risks": [
+      "O0012 will miss today's due date. 142 units remain after today's plan, due Day 6 with a late penalty of RM 300.00 per day. The shared inventory projection shows firm shortages for IC-WIFI, which this order uses. No capacity today at S2.",
+      "O0019 will miss today's due date. 470 units remain after today's plan, due Day 6 with a late penalty of RM 200.00 per day. No capacity today at S2.",
+      "O0021 will miss today's due date. 440 units remain after today's plan, due Day 6 with a late penalty of RM 200.00 per day. The shared inventory projection shows firm shortages for IC-WIFI, which this order uses. No capacity today at S2.",
+      "O0011 is at risk of being late. 330 units remain after today's plan, due Day 7 with a late penalty of RM 300.00 per day. No capacity today at S2.",
+      "O0062 is at risk of being late. 590 units remain after today's plan, due Day 8 with a late penalty of RM 1,500.00 per day. The remaining route work needs another planning day.",
+      "O0015 is at risk of being late. 440 units remain after today's plan, due Day 8 with a late penalty of RM 150.00 per day. No capacity today at S2.",
+      "O0010 is at risk of being late. 315 units remain after today's plan, due Day 9 with a late penalty of RM 150.00 per day. The shared inventory projection shows firm shortages for CABLE-A, which this order uses.",
+      "O0014 is at risk of being late. 230 units remain after today's plan, due Day 9 with a late penalty of RM 250.00 per day. The shared inventory projection shows firm shortages for IC-WIFI, which this order uses. No capacity today at S2.",
+      "O0022 is at risk of being late. 150 units remain after today's plan, due Day 9 with a late penalty of RM 300.00 per day. The shared inventory projection shows firm shortages for IC-WIFI, which this order uses. No capacity today at S2.",
+      "O0002 is at risk of being late. 240 units remain after today's plan, due Day 10 with a late penalty of RM 300.00 per day. The shared inventory projection shows firm shortages for CABLE-A, ENCL-L, which this order uses.",
+      "O0008 is at risk of being late. 280 units remain after today's plan, due Day 10 with a late penalty of RM 200.00 per day. The shared inventory projection shows firm shortages for DISPLAY, IC-WIFI, which this order uses. No capacity today at S2.",
+      "O0023 is at risk of being late. 380 units remain after today's plan, due Day 10 with a late penalty of RM 300.00 per day. The shared inventory projection shows firm shortages for DISPLAY, IC-WIFI, which this order uses. No capacity today at S2.",
+      "O0013 is at risk of being late. 140 units remain after today's plan, due Day 11 with a late penalty of RM 300.00 per day. The shared inventory projection shows firm shortages for IC-WIFI, which this order uses. No capacity today at S2.",
+      "O0020 is at risk of being late. 480 units remain after today's plan, due Day 11 with a late penalty of RM 250.00 per day. The shared inventory projection shows firm shortages for IC-WIFI, which this order uses. No capacity today at S2.",
+      "O0004 is at risk of being late. 120 units remain after today's plan, due Day 12 with a late penalty of RM 300.00 per day. The shared inventory projection shows firm shortages for CABLE-A, ENCL-L, which this order uses.",
+      "O0024 is at risk of being late. 120 units remain after today's plan, due Day 12 with a late penalty of RM 250.00 per day. The shared inventory projection shows firm shortages for IC-WIFI, which this order uses. No capacity today at S2.",
+      "O0028 is at risk of being late. 160 units remain after today's plan, due Day 13 with a late penalty of RM 200.00 per day. The shared inventory projection shows firm shortages for IC-WIFI, which this order uses. No capacity today at S2."
+    ]
+  },
+  "disrupted_day_approval": {
+    "day": 6,
+    "mode": "manual",
+    "outcome": "executed",
+    "revision": "8ec0042cfbaa4be88f12874a8a0a9cc4",
+    "scenario": "practice1"
+  },
+  "final_report": {
+    "cost": {
+      "expedite": 6510.0,
+      "holding": 2077.32,
+      "late_penalty": 37000.0,
+      "obsolete": 0,
+      "overtime": 450.0,
+      "waste": 0.0
+    },
+    "day": 26,
+    "kpi": {
+      "idle_minutes_lost": 0,
+      "late_days": 50,
+      "on_time": 34,
+      "on_time_pct": 53.1,
+      "open_orders": 15,
+      "orders_done": 49,
+      "orders_total": 64,
+      "shortage_events": 0,
+      "shortage_units": 0
+    },
+    "scenario": "practice1",
+    "total_cost": 46037.32
+  }
+}
